@@ -4,43 +4,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_CORE_PATH || 'playwright-core');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const url=process.argv[2]||pathToFileURL(path.resolve(__dirname,'../web/index.html')).href;
-async function mock(){
-  class Fake extends EventTarget{
-    constructor(){
-      super();this.mem=new Uint8Array(63488).fill(42);this.log=[];this.opened=false;
-    }
-    async open(){this.opened=true;}
-    async close(){this.opened=false;}
-    async sendReport(_,b){
-      const r=new Uint8Array(64),v=new DataView(r.buffer),u=new DataView(b.buffer);
-      const n=b[1],op=b[2];r[0]=128;this.log.push([n,op]);
-      if(n===53)r[5]=1;
-      if(n===80){
-        const id=this.changed?0x03560631:0x03560671;
-        if(op===1){this.wire=b[4];v.setUint32(4,id,true);}
-        if(op===0){
-          v.setUint32(8,id,true);r[6]=1;r[33]=this.wire;r[25]=1;v.setUint32(28,this.mem.length,true);
-        }
-        if(op===2){this.offset=u.getUint32(3,true);this.buf=new Uint8Array(256);}
-        if(op===3)this.buf.set(b.slice(5,5+b[4]),b[3]);
-        if(op===4){
-          this.mem.set(this.buf,this.offset);
-          if(this.corrupt)this.mem[this.offset]^=1;
-        }
-        if(op===6){
-          const a=u.getUint32(3,true);
-          r[3]=b[7];r.set(this.mem.slice(a,a+b[7]),4);
-        }
-        if(op===9&&b[3]===0)v.setUint32(8,0x8000000,true);
-        if(op===9&&b[3]===3)v.setUint32(4,0x8000004,true);
-      }
-      const e=new Event('inputreport');e.reportId=0;e.data=v;
-      this.dispatchEvent(e);
-    }
-  }
-  window.fake=new Fake();
-  Object.defineProperty(navigator,'hid',{configurable:true,value:{requestDevice:async()=>[fake],addEventListener:()=>{}}});
-}
+const mock=require('./hid-model.cjs');
 (async()=>{
  const browser=await chromium.launch({channel:'msedge',headless:true});
  try{

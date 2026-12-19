@@ -61,14 +61,14 @@ const WchHost = (() => {
       return r;
     };
   }
-  async function session(send,wire,action,expected,image,progress=()=>{}){
+  async function session(send,wire,action,expected,image,progress=()=>{},entered=false){
     if(![1,2].includes(wire)||!['identify','flash','step'].includes(action))throw Error('请选择接口和操作');
     if(action!=='identify'&&!expected)throw Error('请先识别目标');
     const status=await send(0),caps=await send(0x35),panel=await send(0x30);
     if(!(word(caps,4)&256))throw Error('请先安装嵌入式开发版固件');
-    if(status[3]||panel[8])throw Error('请先退出设备工作模式并关闭输出');
+    if(status[3] !== (entered?9:0)||panel[8])throw Error('请先退出其他工作模式并关闭输出');
     const cmd=(...args)=>send(0x50,...args);
-    await send(1,9);
+    if(!entered)await send(1,9);
     let active=true,paused=false,dirty=false;
     try{
       await wait(300);

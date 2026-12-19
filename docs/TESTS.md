@@ -21,6 +21,8 @@ python tests/gdb_smoke.py riscv-none-embed-gdb.exe riscv-none-embed-gcc.exe
 
 浏览器测试要求 Node.js、可用的 Edge 和 playwright-core 模块。可将 PLAYWRIGHT_CORE_PATH 环境变量设为其目录，再执行 `node tests/browser.cjs`。测试自动注入模拟设备，不会向实际 USB 写入。Windows 构建使用 PyInstaller 6.19.0。
 
+持有工作台整站构建目录时，可运行 `node tests/workbench.cjs <构建目录>`。目录下应有 `site/every-linker/index.html`。测试模拟设备翻页、WCH 模式、串口与 DAP 切换、断开重连、设置与 OTA 分离、目标占用、识别、下载校验和单步。
+
 ```powershell
 python -m pip install pyinstaller==6.19.0
 python -m PyInstaller --onefile --console --hide-console hide-early --noupx --name ANILINK --paths host --hidden-import hid --hidden-import yaml host/anilink.py

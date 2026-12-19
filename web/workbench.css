@@ -1,0 +1,26 @@
+#ani-sync .lab-title {flex-wrap:wrap}
+#ani-sync .lab-title .mode-nav {display:flex;gap:6px;align-items:center}
+#ani-sync .lab .wch {font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+#ani-sync .lab .wch .side {display:block;min-width:0}
+#ani-sync .lab .wch select {width:100%}
+#ani-sync .lab .wch p {color:var(--sub);margin:12px 0}
+#ani-sync .lab .wch .pins {margin-top:14px;font:600 13px/2.1 Consolas,monospace}
+#ani-sync .lab .wch .pins div,#ani-sync .lab .wch .chipline {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#ani-sync .lab .wch .pins i {flex:1;border-top:1px solid var(--rule)}
+#ani-sync .lab .wch .pins b {text-align:right;color:var(--signal)}
+#ani-sync .lab .wch .chipline {justify-content:space-between;border-bottom:1px solid var(--rule);padding-bottom:14px;margin-bottom:18px}
+#ani-sync .lab .wch .chipline strong {font:600 16px/1.6 Consolas,monospace}
+#ani-sync .lab .wch .wch-file {position:relative;display:grid;text-align:center;gap:6px;padding:25px 10px;background:var(--white);border:1px dashed var(--sub);font-weight:600}
+#ani-sync .lab .wch .wch-file:hover,#ani-sync .lab .wch .wch-file:focus-within {outline:2px solid var(--signal)}
+#ani-sync .lab .wch input[type=file] {position:absolute;inset:0;height:100%;width:100%;opacity:0;cursor:pointer}
+#ani-sync .lab .wch small {font-weight:400;font-size:12px;color:var(--sub)}
+#ani-sync .lab .wch .barline {gap:8px;margin:14px 0}
+#ani-sync .lab .wch progress {flex:1;width:0;height:7px;appearance:none;background:var(--rule);border:none}
+#ani-sync .lab .wch progress::-webkit-progress-bar {background:var(--rule)}
+#ani-sync .lab .wch progress::-webkit-progress-value {background:var(--signal)}
+#ani-sync .lab .wch output {font:600 13px Consolas,monospace}
+#ani-sync .lab .wch [data-message] {padding:9px 12px;border-left:3px solid var(--signal);background:var(--white);color:var(--text)}
+#ani-sync .lab .wch [data-message].warning {color:var(--signal);font-weight:600}
+#ani-sync .lab .wch .extras {display:flex;flex-wrap:wrap;gap:4px 18px;font-size:12px}
+#ani-sync .lab .wch .extras a {text-decoration:underline;text-underline-offset:3px}
+#ani-sync .lab .wch .extras a:hover {color:var(--signal)}
