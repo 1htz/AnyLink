@@ -23,7 +23,13 @@ module.exports=function mock(){
       }
       if(n===61){
         r[2]=1;r[3]=this.page;
-        const msg=new TextEncoder().encode(['DAP','TTL'][this.page]||'WCH 烧录');
+        const lines={
+          0:['DAP','ARM 调试','CMSIS-DAP','接口','SWD','目标','未连接'],
+          1:['TTL','串口助手','USB-TTL','波特率','115200','串口','未打开'],
+          8:['WCH 烧录','沁恒调试','WCH-Link','接口','双线 SDI','目标',this.attached?'已连接':'未连接']
+        }[this.page];
+        r[6]=2;
+        const msg=new TextEncoder().encode(lines[op]||'');
         r[7]=msg.length;r.set(msg,12);
       }
       if(n===80){

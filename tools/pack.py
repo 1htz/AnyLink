@@ -72,8 +72,8 @@ def website(base,out):
          '<link rel="stylesheet" href="workbench.css?v=wch3">'
          '<script defer src="flash.js?v=wch3"></script><script defer src="workbench.js?v=wch3"></script>'
          '<script defer src="usb-tools.js?v=wch3">')
-    edit("index.html","device.js?v=20261120-hid1","device.js?v=wch3")
-    edit("index.html","panel.js?v=20261120-profiles","panel.js?v=wch3")
+    edit("index.html","device.js?v=20261120-hid1","device.js?v=wch4")
+    edit("index.html","panel.js?v=20261120-profiles","panel.js?v=wch4")
     edit("index.html",'<button data-return>', '<div class="mode-nav"><button data-step="-1" aria-label="上一功能">‹</button>'
          '<button data-step="1" aria-label="下一功能">›</button><button data-return>')
     edit("index.html","返回设备页</button></header>","返回设备页</button></div></header>")
@@ -90,17 +90,13 @@ def website(base,out):
          """root.querySelectorAll('.mode-nav [data-step]').forEach(b=>b.hidden=!names[kind]);
     if (kind) {
       find('[data-title]')""")
-    edit("panel.js","if(names[currentTool] &&", """if(!currentTool && next?.page==='WCH 烧录' &&
-       (prior?.page!==next.page || prior.id!==next.id || (next.wchActive && !prior.wchActive))) {
-      switchView(next.page);
-    } else if(names[currentTool] &&""")
+    # Leave panel.js navigation intact: menu changes update the preview until Enter is clicked.
     edit("usb-tools.js","双线 SDI 目标状态","沁恒目标芯片烧录与调试")
     signature="function mount(container, kind, service, caps = {}) {"
     edit("usb-tools.js",signature,signature+"\n    if(kind==='WCH 烧录')return AniWch.mount(container,service);")
     replace_block("usb-tools.js","      'WCH 烧录': () =>","      RGB: () =>","")
     for anchor in ("      if(kind==='WCH 烧录')return","      if(kind==='WCH 烧录')button"):
         replace_block("usb-tools.js",anchor,"\n","")
-    edit("device.js","page: menu[state[3]],","page: menu[state[3]], wchActive: state[6]===9 && !state[7],")
     replace_block("device.js","        if (op !== 'probe'", "      } else if (kind === 'TTL')", """
         if (s.cdc || s.lease) throw Error('请先停止其他业务并关闭串口');
         return AniWch.run(op,d,signal,()=>navigation(s),(...args)=>request(s,...args),

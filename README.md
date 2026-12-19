@@ -8,7 +8,7 @@
 2. 用 USB 数据线连接 ANILINK，解压后打开 `ANILINK.exe`，选接口、确认接线、识别芯片。
 3. 选择你给目标板编译的 HEX 或 BIN，点击「下载并校验」。要调试源码，点「配置 VS Code / EIDE」。
 
-也可以使用新版 [ANILINK 工作台](https://hertzbench.cn/every-linker/)。连接设备后切到「WCH 烧录」，同一窗口会显示 WCH-Link。确认接线后即可识别外部目标、下载校验或单步。给 ANILINK 本身升级请进「设置」。如果线上仍只显示目标状态，请先用免安装版。
+也可以使用新版 [ANILINK 工作台](https://hertzbench.cn/every-linker/)。连接设备后切到「WCH 烧录」，在设备预览下方点击「进入 WCH-Link」。确认接线后即可识别外部目标、下载校验或单步。给 ANILINK 本身升级请进「设置」。如果线上仍只显示目标状态，请先用免安装版。
 
 **测试版**。使用 ANILINK 的 HID 协议，支持本地 GDB 服务。断点采用逐指令比对。尚未完成本版本的端到端真机下载、VS Code F5 或沁恒官方工具验收。请先用可复原的测试板。[测试范围与复现](docs/TESTS.md)
 

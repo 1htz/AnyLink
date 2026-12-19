@@ -21,11 +21,29 @@ const url=pathToFileURL(path.resolve(process.argv[2],'site/every-linker/index.ht
     const click=s=>el(s).click();
     const wch=()=>title('WCH-Link');
     const home=()=>page.waitForSelector('[data-work]:visible');
+    const preview=async(name)=>{
+      const enter=el('[data-enter]');
+      await page.waitForFunction(name=>document.querySelector('[data-enter]:not([hidden])')?.textContent.includes(name),name);
+      assert(await el('[data-work]').isVisible(),name+' must stay in the device preview');
+      assert(await el('.lab').isHidden());
+      assert(await enter.isVisible());
+      assert.equal(await enter.textContent(),'进入 '+name+' ↗');
+      assert(['','#device'].includes(await page.evaluate(()=>location.hash)));
+    };
+    const enterWch=async()=>{
+      await preview('WCH-Link');
+      await click('[data-enter]');await wch();
+    };
     const confirmPins=()=>el('[name=wiringConfirmed]').check();
     assert.equal(await el('a[href*="wch/"]').count(),0);
     await click('[data-connect]');
     await page.waitForSelector('[data-step]:visible:enabled');
-    await move(8,9);await wch();
+    await move(1);await preview('USB-TTL');
+    await move(8,9);await preview('WCH-Link');
+    await page.waitForTimeout(500);
+    assert.equal(await el('.bezel .face:last-child .sband span:first-child').textContent(),'WCH 烧录');
+    if(process.env.SHOTS)await page.screenshot({path:path.join(process.env.SHOTS,'preview-1366.png'),fullPage:true});
+    await enterWch();
     assert(await el('[data-identify]').isDisabled());
     assert.equal(await page.evaluate(()=>fake.log.filter(x=>x[0]===80||x[0]===1).length),0);
     await confirmPins();await click('[data-probe]');await status('DMSTATUS');
@@ -59,12 +77,12 @@ const url=pathToFileURL(path.resolve(process.argv[2],'site/every-linker/index.ht
     await confirmPins();await click('[data-identify]');await status('已识别');
     assert.equal(await page.evaluate(()=>fake.wire),1);
     await move(0);await home();
-    await click('[data-work] [data-step="-1"]');await wch();
+    await click('[data-work] [data-step="-1"]');await enterWch();
     await click('.mode-nav [data-step="1"]');await home();
-    await move(8);await wch();
+    await move(8);await enterWch();
     await click('[data-return]');await home();
     await page.waitForTimeout(500);assert(await el('[data-work]').isVisible());
-    await move(8,9);await wch();
+    await move(8,9);await page.waitForTimeout(500);await enterWch();
     await page.evaluate(()=>fake.attached=true);
     await confirmPins();await click('[data-identify]');await status('占用');
     assert(await page.evaluate(()=>fake.attached && fake.mode===9));
@@ -76,13 +94,13 @@ const url=pathToFileURL(path.resolve(process.argv[2],'site/every-linker/index.ht
     await click('[data-return]');await home();
     await click('[data-enter]');await wch();
     await page.evaluate(()=>fake.unplug());await home();
-    await click('[data-connect]');await wch();
+    await click('[data-connect]');await enterWch();
     assert.equal(await page.evaluate(()=>fake.choosers),2);
     // OTA takes over HID; this model only implements the workbench protocol.
     await click('[data-settings]');await click('[data-ota]');await title('OTA 升级');
     assert.equal(await el('.wch').count(),0);
     assert.equal(page.url().split('#')[0],url);
     assert.deepEqual(errors,[]);
-    console.log('PASS embedded WCH-Link, menu and mode 9, DAP/TTL, return, settings, no auto probe, exclusive access, identify/step/flash, replug, 4 widths');
+    console.log('PASS click-to-enter from preview: device, web arrows, mode 9, return, replug; active tools, DAP/TTL, settings, no auto probe, exclusive access, identify/step/flash, 4 widths');
   }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
