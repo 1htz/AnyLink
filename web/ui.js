@@ -6,7 +6,13 @@
    $('msg').textContent=text;
    $('msg').classList.toggle('error',error);
  }
+ function progress(value){
+   $('progress').value=value;
+   $('percent').textContent=Math.floor(value)+'%';
+ }
  function update(){
+   $('connection').textContent=device?.opened?'已连接':'未连接';
+   $('connection').classList.toggle('online',!!device?.opened);
    const ready=info&&device?.opened&&$('ok').checked&&!busy;
    $('connect').disabled=busy||!navigator.hid||!$('ok').checked;
    $('connect').textContent=info?'重新识别':'连接并识别芯片';
@@ -26,7 +32,7 @@
  async function select(file){
    if(busy||!file)return;
    busy=true;image=null;update();
-   $('progress').value=0;
+   progress(0);
    try{
      if(file.size>1048576)throw Error('文件过大');
      const raw=new Uint8Array(await file.arrayBuffer());
@@ -47,7 +53,7 @@
    if(busy||!$('ok').checked)return;
    if(op==='flash'&&(!image||!info||!confirm('写入 '+h.hex(info.id)+' · '+$('filename').textContent+'\nSHA-256 '+image.hash+'\n将覆盖文件对应的目标地址，完成后复位。请确认引导区和用户数据不在范围内。')))return;
    busy=true;update();
-   $('progress').value=0;
+   progress(0);
    message('正在连接，操作结束前请保持供电并停留在此页面。');
    try{
      if(!device?.opened){
@@ -58,7 +64,7 @@
      }
      const send=h.transport(device);
      const result=await h.session(send,wire(),op,op==='identify'?null:info.id,image,(i,n)=>{
-       $('progress').value=i*100/n;
+       progress(i*100/n);
        message('校验进度  '+i+' / '+n+' 页，请勿断电。');
      });
      if(op==='identify'){
@@ -73,9 +79,10 @@
    }finally{busy=false;update();}
  }
  $('wire').onchange=()=>{
+   progress(0);
    $('clock').hidden=wire()===1;
    $('data').textContent=wire()===1?'SWIO':'SWDIO';
-   $('power').textContent=(wire()===1?'PC19 悬空。':'')+'断电接线，目标独立供电，使用 3.3 V 信号。VCC 不互连。';
+   $('power').textContent=(wire()===1?'PC19 悬空。':'')+'断电接线，使用 3.3 V 信号。目标板独立供电，勿接 VCC。';
    info=null;$('ok').checked=false;update();
  };
  $('ok').onchange=update;

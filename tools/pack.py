@@ -54,6 +54,8 @@ def website(base,out):
         s=files[path].decode()
         if s.count(old)!=1:raise ValueError("Unexpected site layout: "+path)
         files[path]=s.replace(old,new).encode()
+    edit(folder+"wch/index.html",'href="https://hertzbench.cn/every-linker/"','href="../index.html"')
+    edit(folder+"wch/index.html",'href="https://hertzbench.cn/every-linker/#wch-debug"','href="../index.html#wch-debug"')
     edit(folder+"usb-tools.js","actions(btn('probe','读取目标状态',true))",
          """actions(btn('probe','读取目标状态',true))+'<p><a href="wch/index.html" style="color:inherit;font-weight:700;text-decoration:underline">打开沁恒烧录工具 ↗</a></p><p>添加 HEX / BIN、回读校验和单步。切换前请停止当前业务。</p>'""")
     edit(folder+"index.html",'src="usb-tools.js"','src="usb-tools.js?v=wch1"')
