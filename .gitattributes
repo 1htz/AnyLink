@@ -1,0 +1,4 @@
+# Preserve the exact bytes covered by the published checksums on all platforms.
+downloads/*.zip binary
+downloads/schema.json -text whitespace=cr-at-eol
+downloads/SHA256SUMS -text whitespace=cr-at-eol

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>沁恒烧录与调试 · ANILINK</title>
+<link rel="stylesheet" href="style.css">
+<header><nav><a class="brand" href="https://hertzbench.cn/every-linker/"><i>∿</i> HertzBench</a><span>/</span> ANILINK <a class="repo" href="https://github.com/1htz/AnyLink">GitHub ↗</a></nav></header>
+<main>
+<div class="intro"><div><small>ANILINK &nbsp; / &nbsp; RISC-V <b>BETA</b></small>
+<h1>沁恒烧录与调试</h1><p>通过 USB 直接写入目标板。程序文件仅在本机处理。</p></div>
+<a class="download" href="../downloads/ANILINK-Windows-x64.zip" download>↓ &nbsp; Windows 免安装版</a></div>
+<div class="grid">
+<section><h2><em>1</em> 连接目标板</h2>
+<label for="wire">调试接口</label>
+<select id="wire"><option value="2">双线 SDI · CH32X035</option><option value="1">单线 SWIO · CH32V005 等</option></select>
+<div class="diagram" aria-label="引脚对应关系"><div><b>ANILINK</b><b>目标 MCU</b></div>
+<div><span>PC18</span><i></i><span id="data">SWDIO</span></div>
+<div id="clock"><span>PC19</span><i></i><span>SWCLK</span></div>
+<div><span>GND</span><i></i><span>GND</span></div></div>
+<p id="power">断电接线，目标独立供电，使用 3.3 V 信号。VCC 不互连。</p>
+<label class="check"><input id="ok" type="checkbox">已检查接线，目标可短暂停机</label>
+<button id="connect" class="accent" disabled>连接并识别芯片</button>
+<button id="close" hidden>断开连接</button>
+</section>
+<section><h2><em>2</em> 下载程序</h2>
+<div class="target"><span>当前目标</span><strong id="chip">等待识别</strong></div>
+<label id="drop" for="file"><strong id="filename">点击选择或拖入程序文件</strong><span id="meta">Intel HEX 或 BIN · 最大 62 KiB</span><input id="file" type="file" accept=".hex,.bin"></label>
+<p>BIN 从偏移 0 开始。HEX 只更新指定字节。写入后会回读校验并复位运行。</p>
+<div class="actions"><button class="accent" id="flash" disabled>下载并校验</button><button id="step" disabled>指令单步</button></div>
+<progress id="progress" max="100" value="0"></progress>
+<output id="msg" aria-live="polite">使用电脑端 Chrome 或 Edge。先关闭其他占用设备的工具。</output>
+</section>
+</div>
+<aside><div><strong>在 VS Code 里开发</strong><p>打开免安装版，识别芯片后选择「配置 VS Code / EIDE」。源码调试需要匹配的 ELF 和 RISC-V GDB。断点通过逐条指令比对实现，适合短距离调试。</p></div>
+<div><strong>脚本与 AI</strong><p>运行 <code>ANILINK.exe schema</code> 查看可用命令。<a href="https://github.com/1htz/AnyLink/blob/main/docs/AI.md">CLI 与提示词 ↗</a></p></div></aside>
+<footer>使用带 WCH 的 ANILINK 嵌入式开发版。测试版请先用可恢复的目标板，断开电机和负载。请勿用于给 ANILINK 自身升级。</footer>
+</main>
+<script src="flash.js"></script><script src="ui.js"></script>
+</html>

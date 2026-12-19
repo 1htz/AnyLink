@@ -1,0 +1,275 @@
+{
+  "ok": true,
+  "command": "schema",
+  "result": {
+    "version": "0.1.0-beta.1",
+    "commands": {
+      "schema": "输出接口、风险与 JSON 约定",
+      "list": "列出 USB HID 探针，无目标操作",
+      "status": "查看探针功能、模式、串口统计和 PD 协商值",
+      "screen": "查看屏幕和已安装菜单。--show 仅切换预览，live 返回实时页面",
+      "inspect": "离线解析 HEX / BIN，返回 SHA-256 和地址范围",
+      "identify": "短暂停核识别并恢复运行",
+      "flash": "核对型号并逐页写入、回读、复位",
+      "step": "执行一次机器指令，读 PC 后继续运行",
+      "gdb": "在 127.0.0.1 启动单会话调试服务",
+      "setup": "预览 VS Code 配置，--apply 创建工作区，可选 --eide 更新一个 EIDE 目标",
+      "gui": "打开桌面工具"
+    },
+    "parameters": {
+      "schema": [],
+      "list": [],
+      "status": [
+        {
+          "name": "--serial",
+          "required": false,
+          "choices": null,
+          "default": null
+        }
+      ],
+      "screen": [
+        {
+          "name": "--serial",
+          "required": false,
+          "choices": null,
+          "default": null
+        },
+        {
+          "name": "--show",
+          "required": false,
+          "choices": [
+            "DAP",
+            "TTL",
+            "POWER",
+            "SCAN",
+            "IIC",
+            "DSHOT",
+            "SETTINGS",
+            "WCH",
+            "SERVO",
+            "RGB",
+            "live"
+          ],
+          "default": null
+        }
+      ],
+      "inspect": [
+        {
+          "name": "image",
+          "required": true,
+          "choices": null,
+          "default": null
+        }
+      ],
+      "identify": [
+        {
+          "name": "--serial",
+          "required": false,
+          "choices": null,
+          "default": null
+        },
+        {
+          "name": "--wire",
+          "required": true,
+          "choices": [
+            "sdi",
+            "swio"
+          ],
+          "default": null
+        },
+        {
+          "name": "--confirm",
+          "required": true,
+          "choices": null,
+          "default": false
+        }
+      ],
+      "flash": [
+        {
+          "name": "image",
+          "required": true,
+          "choices": null,
+          "default": null
+        },
+        {
+          "name": "--serial",
+          "required": false,
+          "choices": null,
+          "default": null
+        },
+        {
+          "name": "--wire",
+          "required": true,
+          "choices": [
+            "sdi",
+            "swio"
+          ],
+          "default": null
+        },
+        {
+          "name": "--expect-chip",
+          "required": true,
+          "choices": null,
+          "default": null
+        },
+        {
+          "name": "--confirm",
+          "required": true,
+          "choices": null,
+          "default": false
+        },
+        {
+          "name": "--sha256",
+          "required": false,
+          "choices": null,
+          "default": null
+        }
+      ],
+      "step": [
+        {
+          "name": "--serial",
+          "required": false,
+          "choices": null,
+          "default": null
+        },
+        {
+          "name": "--wire",
+          "required": true,
+          "choices": [
+            "sdi",
+            "swio"
+          ],
+          "default": null
+        },
+        {
+          "name": "--expect-chip",
+          "required": true,
+          "choices": null,
+          "default": null
+        },
+        {
+          "name": "--confirm",
+          "required": true,
+          "choices": null,
+          "default": false
+        }
+      ],
+      "gdb": [
+        {
+          "name": "--serial",
+          "required": false,
+          "choices": null,
+          "default": null
+        },
+        {
+          "name": "--wire",
+          "required": true,
+          "choices": [
+            "sdi",
+            "swio"
+          ],
+          "default": null
+        },
+        {
+          "name": "--expect-chip",
+          "required": true,
+          "choices": null,
+          "default": null
+        },
+        {
+          "name": "--confirm",
+          "required": true,
+          "choices": null,
+          "default": false
+        },
+        {
+          "name": "--port",
+          "required": false,
+          "choices": null,
+          "default": 3333
+        }
+      ],
+      "setup": [
+        {
+          "name": "--serial",
+          "required": false,
+          "choices": null,
+          "default": null
+        },
+        {
+          "name": "--wire",
+          "required": true,
+          "choices": [
+            "sdi",
+            "swio"
+          ],
+          "default": null
+        },
+        {
+          "name": "--expect-chip",
+          "required": true,
+          "choices": null,
+          "default": null
+        },
+        {
+          "name": "--port",
+          "required": false,
+          "choices": null,
+          "default": 3333
+        },
+        {
+          "name": "project",
+          "required": true,
+          "choices": null,
+          "default": null
+        },
+        {
+          "name": "--elf",
+          "required": false,
+          "choices": null,
+          "default": null
+        },
+        {
+          "name": "--gdb",
+          "required": false,
+          "choices": null,
+          "default": null
+        },
+        {
+          "name": "--eide",
+          "required": false,
+          "choices": null,
+          "default": null
+        },
+        {
+          "name": "--apply",
+          "required": false,
+          "choices": null,
+          "default": false
+        }
+      ],
+      "gui": []
+    },
+    "requires_confirmation": [
+      "identify",
+      "flash",
+      "step",
+      "gdb"
+    ],
+    "project_write": "setup --apply",
+    "preview": "screen --show",
+    "offline": [
+      "inspect",
+      "schema"
+    ],
+    "events": [
+      "ANILINK_READY"
+    ],
+    "exits": {
+      "0": "success",
+      "2": "argument or validation",
+      "1": "device, file or transport",
+      "130": "interrupted"
+    }
+  }
+}
