@@ -1,0 +1,37 @@
+{
+  "firmware_sha256": "878ada858b5f23090f1cd6bdf1050331837b59c0f13f0fa5488d8fe9a0b0e7ff",
+  "feature_mask": "0xce0",
+  "resources": {
+    "flash": 56976,
+    "ram": 10056,
+    "ram_initialized": 80,
+    "ram_bss": 7928,
+    "stack_reserved": 2048,
+    "pio_reserved": 4096,
+    "settings_reserved": 1024
+  },
+  "host_suites": 43,
+  "idle_checks": 12,
+  "settings_preserved": true,
+  "calibration_zero": 419149,
+  "final": {
+    "phase": 0,
+    "error": 0,
+    "running": 0,
+    "cells": 2,
+    "model_valid": 0,
+    "limit_ma": 500,
+    "cutoff_mv": 8400,
+    "pd_mv": 2772,
+    "bat_mv": 0,
+    "current_ma": 3,
+    "request_mv": 0,
+    "predicted_ma": 0,
+    "resistance_mohm": 0,
+    "steps": 0,
+    "trips": 0,
+    "samples": 4977,
+    "output_on": false
+  },
+  "changed_files": 30
+}

@@ -1,0 +1,130 @@
+{
+  "meter": {
+    "pd_mv": 9009,
+    "bat_mv": 10645,
+    "vdd_mv": 5018
+  },
+  "means": {
+    "pd_mv": 9129.25,
+    "bat_mv": 10766.25,
+    "vdd_mv": 5004.833333333333,
+    "raw_pd": 679,
+    "raw_bat": 801,
+    "raw_ref": 981.8333333333334,
+    "raw_current": 1624
+  },
+  "gains": {
+    "pd_gain": 9868,
+    "bat_gain": 9887
+  },
+  "rows": [
+    {
+      "pd_mv": 9118,
+      "bat_mv": 10754,
+      "vdd_mv": 4999,
+      "raw_pd": 679,
+      "raw_bat": 801,
+      "raw_ref": 983,
+      "raw_current": 1624
+    },
+    {
+      "pd_mv": 9111,
+      "bat_mv": 10746,
+      "vdd_mv": 4995,
+      "raw_pd": 679,
+      "raw_bat": 801,
+      "raw_ref": 984,
+      "raw_current": 1624
+    },
+    {
+      "pd_mv": 9111,
+      "bat_mv": 10746,
+      "vdd_mv": 4995,
+      "raw_pd": 679,
+      "raw_bat": 801,
+      "raw_ref": 984,
+      "raw_current": 1624
+    },
+    {
+      "pd_mv": 9135,
+      "bat_mv": 10773,
+      "vdd_mv": 5008,
+      "raw_pd": 679,
+      "raw_bat": 801,
+      "raw_ref": 981,
+      "raw_current": 1624
+    },
+    {
+      "pd_mv": 9139,
+      "bat_mv": 10777,
+      "vdd_mv": 5010,
+      "raw_pd": 679,
+      "raw_bat": 801,
+      "raw_ref": 981,
+      "raw_current": 1624
+    },
+    {
+      "pd_mv": 9117,
+      "bat_mv": 10751,
+      "vdd_mv": 4998,
+      "raw_pd": 679,
+      "raw_bat": 801,
+      "raw_ref": 983,
+      "raw_current": 1624
+    },
+    {
+      "pd_mv": 9108,
+      "bat_mv": 10740,
+      "vdd_mv": 4993,
+      "raw_pd": 679,
+      "raw_bat": 801,
+      "raw_ref": 984,
+      "raw_current": 1624
+    },
+    {
+      "pd_mv": 9131,
+      "bat_mv": 10769,
+      "vdd_mv": 5006,
+      "raw_pd": 679,
+      "raw_bat": 801,
+      "raw_ref": 982,
+      "raw_current": 1624
+    },
+    {
+      "pd_mv": 9143,
+      "bat_mv": 10782,
+      "vdd_mv": 5012,
+      "raw_pd": 679,
+      "raw_bat": 801,
+      "raw_ref": 980,
+      "raw_current": 1624
+    },
+    {
+      "pd_mv": 9148,
+      "bat_mv": 10788,
+      "vdd_mv": 5015,
+      "raw_pd": 679,
+      "raw_bat": 801,
+      "raw_ref": 980,
+      "raw_current": 1624
+    },
+    {
+      "pd_mv": 9152,
+      "bat_mv": 10792,
+      "vdd_mv": 5017,
+      "raw_pd": 679,
+      "raw_bat": 801,
+      "raw_ref": 979,
+      "raw_current": 1624
+    },
+    {
+      "pd_mv": 9138,
+      "bat_mv": 10777,
+      "vdd_mv": 5010,
+      "raw_pd": 679,
+      "raw_bat": 801,
+      "raw_ref": 981,
+      "raw_current": 1624
+    }
+  ]
+}

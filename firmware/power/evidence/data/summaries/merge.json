@@ -1,0 +1,90 @@
+{
+  "firmware_sha256": "b5823ddcdd4960fe3399301ad687d465addfbc09f12edf323150b866e1bf6381",
+  "flash_bytes": 61616,
+  "ram_bytes": 14404,
+  "host_suites": 47,
+  "resource_profiles": 22,
+  "idle_checks": 14,
+  "settings_unchanged": true,
+  "latest_settings": {
+    "slot": 1,
+    "version": 4,
+    "sequence": 10,
+    "voltage_gain": 10000,
+    "current_gain": 10000,
+    "zero_q8": 406960,
+    "calibration_compatible": true,
+    "rotation": 0,
+    "brightness": 80,
+    "theme": 4,
+    "reserved": 0,
+    "points_valid": 3,
+    "voltage_input": [
+      5004657,
+      10009012,
+      15005035,
+      19996350
+    ],
+    "voltage_reference": [
+      5003,
+      10003,
+      14995,
+      19986
+    ],
+    "current_input": [
+      197868,
+      1415488,
+      2596845
+    ],
+    "current_reference": [
+      200,
+      1400,
+      2600
+    ]
+  },
+  "final_app": {
+    "uptime_ms": 1779,
+    "screen": 0,
+    "menu": 2,
+    "mode": 0,
+    "field": 0,
+    "protocol": 0,
+    "running": 0,
+    "pd_state": 4,
+    "pdo_count": 6,
+    "ready": 1,
+    "cc": 2,
+    "errors": 0,
+    "contracts": 1,
+    "frames": 5,
+    "display_errors": 0,
+    "rotation": 0,
+    "brightness": 80,
+    "iic_mode": 1,
+    "settings_field": 0,
+    "contract_mv": 5000,
+    "contract_ma": 1000,
+    "pd_is_pps": 0,
+    "pd_revision": 2,
+    "pdos": [
+      176263468,
+      184620,
+      246160,
+      307700,
+      410100,
+      3248759140,
+      0
+    ]
+  },
+  "final_charge_running": false,
+  "final_mos_on": false,
+  "final_voltage_mv": 10674,
+  "final_current_ma": 16,
+  "hardware_stable_charging_accepted": false,
+  "remaining": [
+    "voltage alignment and low-current modelling",
+    "EL15 accuracy and load tests",
+    "oscilloscope transients and shutdown delay",
+    "temperature and long-duration charging"
+  ]
+}

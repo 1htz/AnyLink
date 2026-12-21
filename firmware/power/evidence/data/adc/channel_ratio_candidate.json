@@ -1,0 +1,9 @@
+{
+  "ratio": 0.9955430886630573,
+  "ratio_q20": 1043903,
+  "training_windows": 16,
+  "held_out_windows": 128,
+  "delta_max_abs_mv": 5.50374324649618,
+  "delta_rmse_mv": 2.4030805166336084,
+  "method": "Match VBUS raw codes to VBAT raw codes at unloaded closed-MOS points; no independent voltage model"
+}

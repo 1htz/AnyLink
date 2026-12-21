@@ -1,0 +1,33 @@
+{
+  "firmware_sha256": "f689adb571f5e624b4b8c4a6620fa2ca501e7e6bad0715147ca68291f6ab4db3",
+  "uptime_ms": 34402,
+  "recovery_lock": 0,
+  "app": {
+    "screen": 0,
+    "menu": 2,
+    "mode": 0,
+    "physical_keys": 0,
+    "frames": 1,
+    "display_errors": 0
+  },
+  "measurement": {
+    "version": 2,
+    "flags": 3,
+    "raw_vbus": 319,
+    "raw_vbat": 0,
+    "raw_current": 1637,
+    "raw_reference": 1522,
+    "vbus_mv": 2770,
+    "vbat_mv": 0,
+    "output_mv": 0,
+    "current_ma": 246,
+    "vdd_mv": 3229,
+    "zero_q8": 406960,
+    "samples": 807,
+    "errors": 0,
+    "opa": "0x1d80123",
+    "gpiob_cfglr": "0x48081800",
+    "gpioa_cfglr": "0x91911900",
+    "power_on": false
+  }
+}

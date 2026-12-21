@@ -1,0 +1,49 @@
+﻿fixture,line,before,after,changed
+integrated,1,aligned gate=1 time=315 BAT=7422 VBUS=7440 phase=3 error=0,aligned gate=1 time=315 BAT=7422 VBUS=7440 phase=3 error=0,0
+integrated,2,PA1=0 after 500ms: gate=1 BAT=0 VBUS=7466 PPS=7460 I=0 phase=4 error=0,PA1=0 after 500ms: gate=0 BAT=0 VBUS=5005 PPS=5000 I=0 phase=9 error=2,1
+integrated,3,PA1=0 after 4500ms: gate=1 BAT=0 VBUS=7723 PPS=7720 I=0 phase=4 error=0,PA1=0 after 4500ms: gate=0 BAT=0 VBUS=5005 PPS=5000 I=0 phase=9 error=2,1
+integrated,4,aligned gate=1 time=315 BAT=7422 VBUS=7440 phase=3 error=0,aligned gate=1 time=315 BAT=7422 VBUS=7440 phase=3 error=0,0
+integrated,5,"no polling 100ms, gate=1 sample_age=100 pending_channel=0","no polling 100ms, gate=0 sample_age=100 pending_channel=0",1
+integrated,6,after first poll: gate=0 sample_age=100 running=0 error=2,after first poll: gate=0 sample_age=100 running=0 error=2,0
+integrated,7,aligned gate=1 time=315 BAT=7422 VBUS=7440 phase=3 error=0,aligned gate=1 time=315 BAT=7422 VBUS=7440 phase=3 error=0,0
+integrated,8,"no polling 100ms, gate=1 sample_age=100 pending_channel=1","no polling 100ms, gate=0 sample_age=100 pending_channel=1",1
+integrated,9,after first poll: gate=0 sample_age=100 running=0 error=2,after first poll: gate=0 sample_age=100 running=0 error=2,0
+integrated,10,aligned gate=1 time=315 BAT=7422 VBUS=7440 phase=3 error=0,aligned gate=1 time=315 BAT=7422 VBUS=7440 phase=3 error=0,0
+integrated,11,"no polling 100ms, gate=1 sample_age=100 pending_channel=2","no polling 100ms, gate=0 sample_age=100 pending_channel=2",1
+integrated,12,after first poll: gate=1 sample_age=0 running=1 error=0,after first poll: gate=0 sample_age=100 running=0 error=2,1
+integrated,13,aligned gate=1 time=315 BAT=7422 VBUS=7440 phase=3 error=0,aligned gate=1 time=315 BAT=7422 VBUS=7440 phase=3 error=0,0
+integrated,14,"no polling 100ms, gate=1 sample_age=100 pending_channel=3","no polling 100ms, gate=0 sample_age=100 pending_channel=3",1
+integrated,15,after first poll: gate=0 sample_age=100 running=0 error=2,after first poll: gate=0 sample_age=100 running=0 error=2,0
+scan,1,PD ready=1 PDOs=3 scan_done=1 PD=1 PPS=1 scan_count=3 text=PD 3.x,PD ready=1 PDOs=3 scan_done=1 PD=1 PPS=1 scan_count=3 text=PD 3.x,0
+scan,2,PD ready=1 PDOs=3 scan_done=1 PD=0 PPS=0 scan_count=0 text=未检测到PD,PD ready=1 PDOs=3 scan_done=1 PD=1 PPS=1 scan_count=3 text=PD 3.x,1
+scan,3,Before: RDO=3101f40a requested=500mA,Before: RDO=3101f40a requested=500mA,0
+scan,4,Right: RDO=3101f614 requested=1000mA,Right: RDO=3101f60a requested=500mA,1
+scan,5,"80 repeats: protocol_pps=1 voltage=11000, fixed20V_limit=1500","80 repeats: protocol_pps=1 voltage=11000, fixed20V_limit=1500",0
+params_preset,1,"menu: raw=4988mV/123mA param80/81=0mV/0mA requested=5000mV/1000mA, output=0","menu: raw=4988mV/123mA param80/81=0mV/0mA requested=5000mV/1000mA, output=0",0
+params_preset,2,"power idle: raw=4988mV/123mA param80/81=0mV/0mA requested=5000mV/1000mA, output=0","power idle: raw=4988mV/123mA param80/81=0mV/0mA requested=5000mV/1000mA, output=0",0
+params_preset,3,"power started: raw=4988mV/123mA param80/81=4988mV/123mA requested=5000mV/500mA, output=1","power started: raw=4988mV/123mA param80/81=4988mV/123mA requested=5000mV/500mA, output=1",0
+params_preset,4,"one right click: raw=4988mV/123mA param80/81=4988mV/123mA requested=5020mV/1000mA, output=1","one right click: raw=4988mV/123mA param80/81=4988mV/123mA requested=5020mV/500mA, output=1",1
+params_preset,5,last call to power_request(): 5020mV 1000mA,last call to power_request(): 5020mV 500mA,1
+params_preset,6,"battery: raw=4988mV/123mA param80/81=0mV/0mA requested=5020mV/1000mA, output=0","battery: raw=4988mV/123mA param80/81=0mV/0mA requested=5020mV/500mA, output=0",1
+probes,1,adc,adc,0
+probes,2,"before: BAT=7422mV, valid=1","before: BAT=7422mV, valid=1",0
+probes,3,"PA1 code=0: BAT=0mV, VBUS=7432mV I=0mA voltage_valid=1 current_valid=1","PA1 code=0: BAT=0mV, VBUS=7432mV I=0mA voltage_valid=0 current_valid=1",1
+probes,4,loop,loop,0
+probes,5,baseline 2S: BAT=7440 current=396 PPS=7520 gate=1,baseline 2S: BAT=7440 current=396 PPS=7520 gate=1,0
+probes,6,t=1ms BAT=0 I=0 PPS=7520 gate=1 running=1 error=0,t=1ms BAT=0 I=0 PPS=7520 gate=0 running=0 error=2,1
+probes,7,t=500ms BAT=0 I=0 PPS=7560 gate=1 running=1 error=0,t=500ms BAT=0 I=0 PPS=5000 gate=0 running=0 error=2,1
+probes,8,t=1500ms BAT=0 I=0 PPS=7620 gate=1 running=1 error=0,t=1500ms BAT=0 I=0 PPS=5000 gate=0 running=0 error=2,1
+probes,9,t=4500ms BAT=0 I=0 PPS=7820 gate=1 running=1 error=0,t=4500ms BAT=0 I=0 PPS=5000 gate=0 running=0 error=2,1
+probes,10,invalid ADC: gate=0 running=0 error=2,invalid ADC: gate=0 running=0 error=2,0
+probes,11,edge,edge,0
+probes,12,cutoff+overcurrent: running=1 gate=0 phase=7 error=8,cutoff+overcurrent: running=0 gate=0 phase=8 error=4,1
+probes,13,after 800ms BAT=7401: running=1 gate=1 phase=4 error=0,after 800ms BAT=7401: running=0 gate=0 phase=8 error=4,1
+probes,14,cutoff only: running=0 gate=0 phase=8 error=4,cutoff only: running=0 gate=0 phase=8 error=4,0
+probes,15,"pd < bat, I=0 after 4s: running=1 gate=1 request=7660 error=0","pd < bat, I=0 after 4s: running=0 gate=0 request=7420 error=9",1
+probes,16,params,params,0
+probes,17,"menu: raw=4988mV/123mA param80/81=0mV/0mA requested=5000mV/1000mA, output=0","menu: raw=4988mV/123mA param80/81=0mV/0mA requested=5000mV/1000mA, output=0",0
+probes,18,"power idle: raw=4988mV/123mA param80/81=0mV/0mA requested=5000mV/1000mA, output=0","power idle: raw=4988mV/123mA param80/81=0mV/0mA requested=5000mV/1000mA, output=0",0
+probes,19,"power started: raw=4988mV/123mA param80/81=4988mV/123mA requested=5000mV/500mA, output=1","power started: raw=4988mV/123mA param80/81=4988mV/123mA requested=5000mV/500mA, output=1",0
+probes,20,"one right click: raw=4988mV/123mA param80/81=4988mV/123mA requested=5020mV/1000mA, output=1","one right click: raw=4988mV/123mA param80/81=4988mV/123mA requested=5020mV/500mA, output=1",1
+probes,21,last call to power_request(): 5020mV 1000mA,last call to power_request(): 5020mV 500mA,1
+probes,22,"battery: raw=4988mV/123mA param80/81=0mV/0mA requested=5020mV/1000mA, output=0","battery: raw=4988mV/123mA param80/81=0mV/0mA requested=5020mV/500mA, output=0",1

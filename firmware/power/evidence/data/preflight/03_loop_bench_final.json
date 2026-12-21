@@ -1,0 +1,21 @@
+{
+  "pd_mv": 0,
+  "bat_mv": 0,
+  "current_ma": 0,
+  "vdd_mv": 0,
+  "flags": 0,
+  "zero_q8": 0,
+  "running": 0,
+  "output_on": false,
+  "gpio_on": false,
+  "pdos": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "pps_available": false
+}

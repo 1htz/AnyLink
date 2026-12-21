@@ -1,0 +1,31 @@
+{
+  "ms": 5639,
+  "pc": 47012,
+  "bias": 196,
+  "amplified": 1640,
+  "calMatches": true,
+  "points": 3,
+  "current_ref": [
+    200,
+    1400,
+    2600
+  ],
+  "ratio": 0,
+  "output": 0,
+  "usb": 1,
+  "suspended": 0,
+  "raw": [
+    571,
+    0,
+    1639,
+    1506
+  ],
+  "vbus": 4932,
+  "vbat": 0,
+  "vdd": 3262,
+  "signed_ma": 31,
+  "voltage_valid": 1,
+  "current_valid": 1,
+  "samples": 67,
+  "errors": 0
+}

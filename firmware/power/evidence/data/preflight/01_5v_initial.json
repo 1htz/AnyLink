@@ -1,0 +1,11 @@
+{
+  "pd_mv": 5041,
+  "bat_mv": 10745,
+  "current_ma": 0,
+  "vdd_mv": 3651,
+  "flags": 3,
+  "zero_q8": 419149,
+  "running": 0,
+  "output_on": false,
+  "gpio_on": false
+}

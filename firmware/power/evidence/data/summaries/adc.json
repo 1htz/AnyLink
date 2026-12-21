@@ -1,0 +1,85 @@
+{
+  "firmware_sha256": "dc4a0e56f59b8f462c8c88f282d4e96d0bf26f7c0f886fcacd2c06b9003f7485",
+  "host_suites": 47,
+  "resource_profiles": 26,
+  "max_voltage_error_mv": 6.980875015258789,
+  "max_current_error_ma": 20.138211250305176,
+  "reset_retention": true,
+  "settings_unchanged_by_cancel_and_reflash": true,
+  "final_output_off": true,
+  "final_load_off": true,
+  "calibration_records": [
+    {
+      "slot": 0,
+      "version": 4,
+      "sequence": 9,
+      "voltage_gain": 10000,
+      "current_gain": 10000,
+      "zero_q8": 406960,
+      "calibration_compatible": true,
+      "rotation": 0,
+      "brightness": 80,
+      "theme": 4,
+      "reserved": 0,
+      "points_valid": 1,
+      "voltage_input": [
+        5004657,
+        10009012,
+        15005035,
+        19996350
+      ],
+      "voltage_reference": [
+        5003,
+        10003,
+        14995,
+        19986
+      ],
+      "current_input": [
+        0,
+        0,
+        0
+      ],
+      "current_reference": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "slot": 1,
+      "version": 4,
+      "sequence": 10,
+      "voltage_gain": 10000,
+      "current_gain": 10000,
+      "zero_q8": 406960,
+      "calibration_compatible": true,
+      "rotation": 0,
+      "brightness": 80,
+      "theme": 4,
+      "reserved": 0,
+      "points_valid": 3,
+      "voltage_input": [
+        5004657,
+        10009012,
+        15005035,
+        19996350
+      ],
+      "voltage_reference": [
+        5003,
+        10003,
+        14995,
+        19986
+      ],
+      "current_input": [
+        197868,
+        1415488,
+        2596845
+      ],
+      "current_reference": [
+        200,
+        1400,
+        2600
+      ]
+    }
+  ]
+}

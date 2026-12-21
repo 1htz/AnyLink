@@ -1,0 +1,26 @@
+{
+  "source_sha256": "bd6f07a81343cab453eff43dc932087b5afc8d77fa7ac74924f258a4a62ef0fa",
+  "training_windows": 16,
+  "held_out_windows": 128,
+  "coefficients": [
+    0.008568620829339268,
+    0.04214379152608554
+  ],
+  "old_theory": {
+    "rmse_mV": 237.07746111280335,
+    "max_abs_mV": 425.768416647216
+  },
+  "held_out": {
+    "rmse_mV": 4.271742853711768,
+    "max_abs_mV": 11.106947841366122
+  },
+  "firmware_held_out": {
+    "rmse_mV": 4.316307076872693,
+    "max_abs_mV": 11.526335580008151
+  },
+  "fixed_vs_float": {
+    "rmse_mV": 0.2948841541989391,
+    "max_abs_mV": 0.5105967917735654
+  },
+  "reference": "Historical EL15 unloaded windows with output enabled; no new meter acceptance"
+}

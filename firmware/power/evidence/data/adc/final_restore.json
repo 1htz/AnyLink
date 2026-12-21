@@ -1,0 +1,6 @@
+{
+  "pd_trim": 10000,
+  "bat_trim": 10000,
+  "guard_latched": 1,
+  "gpio_on": false
+}

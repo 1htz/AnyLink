@@ -1,0 +1,26 @@
+{
+  "ELPIOC0001": {
+    "mode": "safe",
+    "screen": 0,
+    "output": false,
+    "sensor": 0,
+    "bias": 0,
+    "opa": 18,
+    "points": 0,
+    "blocked": 18,
+    "signed_ma": -10000,
+    "unchanged": true
+  },
+  "ELPIOC0002": {
+    "mode": "safe",
+    "screen": 0,
+    "output": false,
+    "sensor": 1,
+    "bias": 196,
+    "opa": 1640,
+    "points": 3,
+    "blocked": 17,
+    "signed_ma": 49,
+    "unchanged": true
+  }
+}

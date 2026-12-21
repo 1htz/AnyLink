@@ -6,6 +6,10 @@
 
 这是从 ANILINK V2 的 CH32X035G8U6 工程中单独提取的电源台应用。可从 [源码导读](src/) 查看 PD/PPS 协商、输出控制、采样、校准、充电保护和界面的调用关系。
 
+**[开发与测试数据](evidence/)** · [开发时间线](evidence/development.csv) · [31 组台架记录](evidence/runs.csv) · [电流曲线](evidence/charts/current-loop.svg) · [故障修正前后对照](evidence/regression.csv)
+
+历史数据对应多版样板和固件。请按测试时间、板号和固件哈希区分，勿作为本版实板验收结果。
+
 ## 选择配置
 
 | 构建参数 | 菜单顺序 | 功能掩码 | Flash | RAM |

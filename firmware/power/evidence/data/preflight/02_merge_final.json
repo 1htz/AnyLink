@@ -1,0 +1,21 @@
+{
+  "pd_mv": 5030,
+  "bat_mv": 10675,
+  "current_ma": 6,
+  "vdd_mv": 3235,
+  "flags": 3,
+  "zero_q8": 406960,
+  "running": 0,
+  "output_on": false,
+  "gpio_on": false,
+  "pdos": [
+    176263468,
+    184620,
+    246160,
+    307700,
+    410100,
+    3248759140,
+    0
+  ],
+  "pps_available": true
+}

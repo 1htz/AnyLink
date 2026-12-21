@@ -1,2 +1,4 @@
 * text=auto eol=lf
 *.gz binary
+# Preserve the bytes hashed in evidence/runs.csv.
+evidence/runs/**/*.json -text whitespace=cr-at-eol

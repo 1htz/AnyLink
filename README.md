@@ -1,6 +1,6 @@
 # AnyLink · ANILINK V2 开发工具
 
-> **[电源台源码](firmware/power/) · 仅限研究和学习**
+> **[电源台源码](firmware/power/) · [开发记录、测试表格与曲线](firmware/power/evidence/) · 仅限研究和学习**
 >
 > 作者仅提供实现思路，不提供任何保证、技术支持或故障处理。使用风险及后果由使用者自行承担，作者在适用法律允许的最大范围内不承担责任。请勿用于实际电池充电。[完整声明](firmware/power/NOTICE.md)
 

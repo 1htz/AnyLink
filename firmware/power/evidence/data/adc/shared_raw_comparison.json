@@ -1,0 +1,82 @@
+[
+  {
+    "voltage_mv": 5000,
+    "adc_delta": 2.3180720085745747,
+    "same_voltage_apparent_delta_mv": 20.298005949311897
+  },
+  {
+    "voltage_mv": 6000,
+    "adc_delta": 2.899450171694525,
+    "same_voltage_apparent_delta_mv": 25.24884667762864
+  },
+  {
+    "voltage_mv": 7000,
+    "adc_delta": 3.3941199996963007,
+    "same_voltage_apparent_delta_mv": 29.742825402999603
+  },
+  {
+    "voltage_mv": 8000,
+    "adc_delta": 3.9946204571844532,
+    "same_voltage_apparent_delta_mv": 34.803877739402786
+  },
+  {
+    "voltage_mv": 9000,
+    "adc_delta": 4.295568290290589,
+    "same_voltage_apparent_delta_mv": 37.65610162350107
+  },
+  {
+    "voltage_mv": 10000,
+    "adc_delta": 4.832813478376636,
+    "same_voltage_apparent_delta_mv": 42.107683166725614
+  },
+  {
+    "voltage_mv": 11000,
+    "adc_delta": 5.32514606743257,
+    "same_voltage_apparent_delta_mv": 46.68367813044991
+  },
+  {
+    "voltage_mv": 12000,
+    "adc_delta": 6.072319335411578,
+    "same_voltage_apparent_delta_mv": 52.906425174914574
+  },
+  {
+    "voltage_mv": 13000,
+    "adc_delta": 6.393239078845852,
+    "same_voltage_apparent_delta_mv": 56.04980299249789
+  },
+  {
+    "voltage_mv": 14000,
+    "adc_delta": 7.056956283081661,
+    "same_voltage_apparent_delta_mv": 61.499975352682284
+  },
+  {
+    "voltage_mv": 15000,
+    "adc_delta": 7.895442459951141,
+    "same_voltage_apparent_delta_mv": 69.23658335894251
+  },
+  {
+    "voltage_mv": 16000,
+    "adc_delta": 8.544367090904757,
+    "same_voltage_apparent_delta_mv": 74.90606101551833
+  },
+  {
+    "voltage_mv": 17000,
+    "adc_delta": 8.458140912601891,
+    "same_voltage_apparent_delta_mv": 74.1644337629968
+  },
+  {
+    "voltage_mv": 18000,
+    "adc_delta": 9.575837093314362,
+    "same_voltage_apparent_delta_mv": 83.44775107045734
+  },
+  {
+    "voltage_mv": 19000,
+    "adc_delta": 10.009673375599277,
+    "same_voltage_apparent_delta_mv": 87.7861225302893
+  },
+  {
+    "voltage_mv": 20000,
+    "adc_delta": 10.421783494275928,
+    "same_voltage_apparent_delta_mv": 91.40696254493199
+  }
+]

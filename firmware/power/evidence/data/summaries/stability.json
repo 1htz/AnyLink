@@ -1,0 +1,90 @@
+{
+  "firmware_sha256": "fe0cfb1304c89692739d737bafea7dccdc057cdaecb295253c4c22ab5ab2d0a7",
+  "flash_bytes": 60500,
+  "ram_bytes": 14396,
+  "host_suites": 48,
+  "resource_profiles": 22,
+  "idle_checks": 15,
+  "settings_unchanged": true,
+  "latest_settings": {
+    "slot": 1,
+    "version": 4,
+    "sequence": 10,
+    "voltage_gain": 10000,
+    "current_gain": 10000,
+    "zero_q8": 406960,
+    "calibration_compatible": true,
+    "rotation": 0,
+    "brightness": 80,
+    "theme": 4,
+    "reserved": 0,
+    "points_valid": 3,
+    "voltage_input": [
+      5004657,
+      10009012,
+      15005035,
+      19996350
+    ],
+    "voltage_reference": [
+      5003,
+      10003,
+      14995,
+      19986
+    ],
+    "current_input": [
+      197868,
+      1415488,
+      2596845
+    ],
+    "current_reference": [
+      200,
+      1400,
+      2600
+    ]
+  },
+  "final_app": {
+    "uptime_ms": 2856,
+    "screen": 0,
+    "menu": 2,
+    "mode": 0,
+    "field": 0,
+    "protocol": 0,
+    "running": 0,
+    "pd_state": 4,
+    "pdo_count": 6,
+    "ready": 1,
+    "cc": 2,
+    "errors": 0,
+    "contracts": 1,
+    "frames": 10,
+    "display_errors": 0,
+    "rotation": 0,
+    "brightness": 80,
+    "iic_mode": 1,
+    "settings_field": 0,
+    "contract_mv": 5000,
+    "contract_ma": 1000,
+    "pd_is_pps": 0,
+    "pd_revision": 2,
+    "pdos": [
+      176263468,
+      184620,
+      246160,
+      307700,
+      410100,
+      3248759140,
+      0
+    ]
+  },
+  "final_charge_running": false,
+  "final_mos_on": false,
+  "normal_max_ma": 3000,
+  "bench_tested_max_ma": 4000,
+  "bench_raw_peak_ma": 3940,
+  "bench_last_5s_mean_ma": 3523.4,
+  "remaining": [
+    "setpoint tracking accuracy with EL15",
+    "scope transients and overcurrent delay",
+    "temperature and long duration/full charge"
+  ]
+}

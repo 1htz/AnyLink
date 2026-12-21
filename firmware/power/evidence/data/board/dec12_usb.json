@@ -1,0 +1,13 @@
+{
+  "verified": true,
+  "firmware_sha256": "afba59bf9c66d8447407e9c146d957f9f37edcdad7f0aabcec46c93c40b4d29e",
+  "native_isp": {
+    "device": "CH32X035G8U6",
+    "boot_version": [
+      0,
+      2,
+      6,
+      0
+    ]
+  }
+}

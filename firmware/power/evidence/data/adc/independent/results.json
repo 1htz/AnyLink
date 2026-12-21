@@ -1,0 +1,100 @@
+{
+  "points": [
+    {
+      "kind": "current",
+      "target": 0.8,
+      "firmware_ma": 805,
+      "reference_ma": 800.1626133918762,
+      "error_ma": 4.837386608123779
+    },
+    {
+      "kind": "current",
+      "target": 2.0,
+      "firmware_ma": 2016,
+      "reference_ma": 2000.0180006027222,
+      "error_ma": 15.981999397277832
+    },
+    {
+      "kind": "current",
+      "target": 2.8,
+      "firmware_ma": 2820,
+      "reference_ma": 2799.861788749695,
+      "error_ma": 20.138211250305176
+    },
+    {
+      "kind": "voltage",
+      "target": 7000,
+      "firmware_mv": 6997,
+      "reference_mv": 7003.980875015259,
+      "error_mv": -6.980875015258789
+    },
+    {
+      "kind": "voltage",
+      "target": 12000,
+      "firmware_mv": 11997,
+      "reference_mv": 11998.15559387207,
+      "error_mv": -1.1555938720703125
+    },
+    {
+      "kind": "voltage",
+      "target": 18000,
+      "firmware_mv": 17986,
+      "reference_mv": 17990.48376083374,
+      "error_mv": -4.483760833740234
+    }
+  ],
+  "final_app": {
+    "uptime_ms": 108198,
+    "screen": 0,
+    "menu": 7,
+    "mode": 0,
+    "field": 0,
+    "protocol": 0,
+    "running": 0,
+    "pd_state": 4,
+    "pdo_count": 6,
+    "ready": 1,
+    "cc": 2,
+    "errors": 0,
+    "contracts": 21,
+    "frames": 559,
+    "display_errors": 0,
+    "rotation": 0,
+    "brightness": 80,
+    "iic_mode": 1,
+    "settings_field": 2,
+    "contract_mv": 5000,
+    "contract_ma": 1000,
+    "pd_is_pps": 0,
+    "pd_revision": 2,
+    "pdos": [
+      176263468,
+      184620,
+      246160,
+      307700,
+      410100,
+      3248759140,
+      0
+    ],
+    "stage": 0,
+    "kind": 0,
+    "point": 0,
+    "target": 18000,
+    "reference": 18000,
+    "adc": 0,
+    "error": 0,
+    "theme": 4,
+    "measured_mv": 0,
+    "measured_ma": 14,
+    "mos": false
+  },
+  "reference": {
+    "received_monotonic": 71382.189656,
+    "requested_monotonic": 71382.0925286,
+    "sequence": 52,
+    "voltage_V": 0.0070345401763916016,
+    "current_A": 0.0,
+    "load": false,
+    "mode": 1
+  }
+}

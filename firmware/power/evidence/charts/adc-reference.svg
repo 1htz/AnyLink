@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 590" width="1040" height="590" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif">
+<title>校准后与 EL15 工作参考的差值 · 2026-11-12   /   ADC</title>
+<rect x="0" y="0" width="1040" height="590" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1040" height="6" fill="#00786E"/>
+<text x="38.0" y="44.0" font-size="16" font-weight="700" text-anchor="start" fill="#00786E">ANILINK   /   POWER</text>
+<text x="1002.0" y="44.0" font-size="16" font-weight="600" text-anchor="end" fill="#496577">2026-11-12   /   ADC</text>
+<text x="38.0" y="88.0" font-size="30" font-weight="700" text-anchor="start" fill="#142E41">校准后与 EL15 工作参考的差值</text>
+<text x="38.0" y="121.0" font-size="18" font-weight="400" text-anchor="start" fill="#496577">按固件读数减去参考读数计算。电流与电压分别使用独立量纲，未将工作参考当作精度认证。</text>
+<text x="46.0" y="181.0" font-size="18" font-weight="600" text-anchor="start" fill="#142E41">电流差值（mA）</text>
+<text x="46.0" y="250.0" font-size="17" font-weight="400" text-anchor="start" fill="#496577">0.8 A</text>
+<path d="M144.0,245.0 L195.5,245.0" fill="none" stroke="#235DA8" stroke-width="7" stroke-dasharray="none"/>
+<circle cx="195.5" cy="245.0" r="6" fill="#235DA8"/>
+<text x="207.5" y="251.0" font-size="17" font-weight="600" text-anchor="start" fill="#235DA8">+4.84</text>
+<text x="46.0" y="334.0" font-size="17" font-weight="400" text-anchor="start" fill="#496577">2 A</text>
+<path d="M144.0,329.0 L314.2,329.0" fill="none" stroke="#235DA8" stroke-width="7" stroke-dasharray="none"/>
+<circle cx="314.2" cy="329.0" r="6" fill="#235DA8"/>
+<text x="326.2" y="335.0" font-size="17" font-weight="600" text-anchor="start" fill="#235DA8">+15.98</text>
+<text x="46.0" y="418.0" font-size="17" font-weight="400" text-anchor="start" fill="#496577">2.8 A</text>
+<path d="M144.0,413.0 L358.5,413.0" fill="none" stroke="#235DA8" stroke-width="7" stroke-dasharray="none"/>
+<circle cx="358.5" cy="413.0" r="6" fill="#235DA8"/>
+<text x="370.5" y="419.0" font-size="17" font-weight="600" text-anchor="start" fill="#235DA8">+20.14</text>
+<path d="M144.0,205.0 L144.0,453.0" fill="none" stroke="#142E41" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="144.0" y="477.0" font-size="16" font-weight="400" text-anchor="middle" fill="#142E41">0</text>
+<text x="548.0" y="181.0" font-size="18" font-weight="600" text-anchor="start" fill="#142E41">电压差值（mV）</text>
+<text x="548.0" y="250.0" font-size="17" font-weight="400" text-anchor="start" fill="#496577">7 V</text>
+<path d="M907.0,245.0 L693.2,245.0" fill="none" stroke="#00786E" stroke-width="7" stroke-dasharray="none"/>
+<circle cx="693.2" cy="245.0" r="6" fill="#00786E"/>
+<text x="681.2" y="251.0" font-size="17" font-weight="600" text-anchor="end" fill="#00786E">-6.98</text>
+<text x="548.0" y="334.0" font-size="17" font-weight="400" text-anchor="start" fill="#496577">12 V</text>
+<path d="M907.0,329.0 L871.6,329.0" fill="none" stroke="#00786E" stroke-width="7" stroke-dasharray="none"/>
+<circle cx="871.6" cy="329.0" r="6" fill="#00786E"/>
+<text x="859.6" y="335.0" font-size="17" font-weight="600" text-anchor="end" fill="#00786E">-1.16</text>
+<text x="548.0" y="418.0" font-size="17" font-weight="400" text-anchor="start" fill="#496577">18 V</text>
+<path d="M907.0,413.0 L769.7,413.0" fill="none" stroke="#00786E" stroke-width="7" stroke-dasharray="none"/>
+<circle cx="769.7" cy="413.0" r="6" fill="#00786E"/>
+<text x="757.7" y="419.0" font-size="17" font-weight="600" text-anchor="end" fill="#00786E">-4.48</text>
+<path d="M907.0,205.0 L907.0,453.0" fill="none" stroke="#142E41" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="907.0" y="477.0" font-size="16" font-weight="400" text-anchor="middle" fill="#142E41">0</text>
+<path d="M522.0,161.0 L522.0,497.0" fill="none" stroke="#DBE5EA" stroke-width="1" stroke-dasharray="none"/>
+<path d="M38.0,539.0 L1002.0,539.0" fill="none" stroke="#DBE5EA" stroke-width="1" stroke-dasharray="none"/>
+<text x="38.0" y="570.0" font-size="15" font-weight="400" text-anchor="start" fill="#496577">来源  reference.csv  /  independent 组，共 3 个电流点与 3 个空载电压点。</text>
+<text x="1002.0" y="570.0" font-size="15" font-weight="600" text-anchor="end" fill="#B73B21">仅限研究和学习  ·  使用风险自负</text>
+</svg>

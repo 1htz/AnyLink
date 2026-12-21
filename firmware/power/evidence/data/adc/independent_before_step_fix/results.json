@@ -1,0 +1,79 @@
+{
+  "points": [
+    {
+      "kind": "current",
+      "target": 0.8,
+      "firmware_ma": 792,
+      "reference_ma": 800.1880943775177,
+      "error_ma": -8.1880943775177
+    },
+    {
+      "kind": "current",
+      "target": 2.0,
+      "firmware_ma": 2007,
+      "reference_ma": 2000.171184539795,
+      "error_ma": 6.828815460205078
+    },
+    {
+      "kind": "current",
+      "target": 2.8,
+      "firmware_ma": 2805,
+      "reference_ma": 2799.8053431510925,
+      "error_ma": 5.194656848907471
+    }
+  ],
+  "final_app": {
+    "uptime_ms": 307966,
+    "screen": 0,
+    "menu": 7,
+    "mode": 0,
+    "field": 0,
+    "protocol": 0,
+    "running": 0,
+    "pd_state": 4,
+    "pdo_count": 6,
+    "ready": 1,
+    "cc": 2,
+    "errors": 0,
+    "contracts": 30,
+    "frames": 1681,
+    "display_errors": 0,
+    "rotation": 0,
+    "brightness": 80,
+    "iic_mode": 1,
+    "settings_field": 2,
+    "contract_mv": 5000,
+    "contract_ma": 1000,
+    "pd_is_pps": 0,
+    "pd_revision": 2,
+    "pdos": [
+      176263468,
+      184620,
+      246160,
+      307700,
+      410100,
+      3248759140,
+      0
+    ],
+    "stage": 0,
+    "kind": 0,
+    "point": 0,
+    "target": 5040,
+    "reference": 5040,
+    "adc": 0,
+    "error": 0,
+    "theme": 4,
+    "measured_mv": 0,
+    "measured_ma": 10,
+    "mos": false
+  },
+  "reference": {
+    "received_monotonic": 71044.714963,
+    "requested_monotonic": 71044.6113296,
+    "sequence": 40,
+    "voltage_V": 0.007539272308349609,
+    "current_A": 0.0,
+    "load": false,
+    "mode": 1
+  }
+}
