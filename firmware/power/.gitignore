@@ -1,0 +1,10 @@
+build/
+__pycache__/
+*.py[cod]
+*.o
+*.elf
+*.bin
+*.hex
+*.map
+*.su
+*.exe
