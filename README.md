@@ -1,5 +1,7 @@
 # AnyLink · ANILINK V2 开发工具
 
+**[PC 上位机](host/) 和 [Web 工具](web/) 的原创源码采用 [MIT 许可证](LICENSE)。** 可以商用、修改和再发布。分发副本或实质性部分时，请保留版权及许可声明。[其他文件的授权范围](#许可范围)
+
 > **[电源台源码](firmware/power/) · [开发记录、测试表格与曲线](firmware/power/evidence/) · 仅限研究和学习**
 >
 > 作者仅提供实现思路，不提供任何保证、技术支持或故障处理。使用风险及后果由使用者自行承担，作者在适用法律允许的最大范围内不承担责任。请勿用于实际电池充电。[完整声明](firmware/power/NOTICE.md)
@@ -57,3 +59,13 @@ Get-FileHash .\ANILINK-V2-HID.2-boot.bin -Algorithm SHA256
 引导文件与已验证的 V2 出厂镜像引导段逐字节一致。已比对三套在线应用的长度与 SHA-256，尚未在空白复刻板上完整测试首次烧录与升级。
 
 本程序包含 [WCH CH32X035](https://github.com/openwch/ch32x035) 的启动和外设代码。Copyright (c) 2021 Nanjing Qinheng Microelectronics Co., Ltd. 仅用于南京沁恒微电子制造的微控制器。
+
+## 许可范围
+
+| 内容 | 适用条款 |
+| --- | --- |
+| `host/` 和 `web/` 中的原创源码 | [MIT](LICENSE)，包括桌面端、命令行和浏览器端代码。 |
+| [电源台](firmware/power/) | 原创部分仅限研究和学习。请勿用于实际电池充电、生产或商业交付。详见[使用声明](firmware/power/NOTICE.md)。 |
+| 第三方代码、字体和依赖 | 沿用各自许可。参见[电源台依赖说明](firmware/power/vendor/README.md)、文件内的版权声明和 Windows 压缩包中的 `licenses/`。 |
+
+根目录的 MIT 许可仅覆盖上述两个目录的原创源码。其他固件、引导程序、预编译下载包整体、硬件设计及其余文件均不在此次授权范围内。
