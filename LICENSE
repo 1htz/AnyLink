@@ -1,21 +1,16 @@
-MIT License
+ANILINK 源码使用声明
+Copyright (c) 2026 1htz
 
-Copyright (c) 2026 1htz (original source code in host/ and web/ only)
+当前版本处于测试阶段，不适合商用。本次发布不授予商业使用权。
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+个人仅可为非商业学习和研究，在本地复制、修改、编译和测试 host/ 与 web/
+中的原创源码。请保留版权及许可声明。未经权利人另行授权，不得将这些源码、
+修改版或编译产物用于商业产品、生产测试、收费服务或对外再分发。
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+firmware/power/ 中的原创部分仅供研究和学习，详见 firmware/power/NOTICE.md。
+请勿用于实际电池充电、生产或商业交付。第三方材料沿用各自的许可。
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+其他内容不另行授权。本声明不影响此前合法取得的权利、法律允许的使用或
+GitHub 服务条款允许的查看和 Fork。未明确授予的权利由相应权利人保留。
+
+有关风险、适用范围和历史版本的说明见 README.md。
