@@ -40,6 +40,24 @@ static uint32_t crc32(const void *data,unsigned count){
     while(count--){crc^=*p++;for(unsigned n=0;n<8;n++)crc=(crc>>1)^((0u-(crc&1u))&0xedb88320u);}
     return ~crc;
 }
+/* CRC-covered on flash only. Unmarked v4/v5 records used the 5.1k ratio.
+ * Older readers reject unknown validity bits instead of applying new trims. */
+#define TAG_4700 0x47000000u
+#define CURRENT_TAG (BOARD_CURRENT_INPUT_OHM==4700u ? TAG_4700 : 0u)
+static bool decode_calibration(calibration_t *c){
+    uint32_t tag=c->points_valid & ~3u;
+    if(tag && tag!=TAG_4700)return false;
+    c->points_valid&=3u;
+    if(!calibration_valid(c))return false;
+    if(tag!=CURRENT_TAG){
+        c->points_valid&=1u;
+        c->zero_q8=MEAS_ZERO_DEFAULT;
+        c->current_gain=MEAS_GAIN_ONE;
+        memset(c->current_input,0,sizeof c->current_input);
+        memset(c->current_reference,0,sizeof c->current_reference);
+    }
+    return true;
+}
 static bool read_record(unsigned slot,values_t *v,uint32_t *seq,uint8_t *preset){
     memset(preset,0,SETTINGS_PRESET_BYTES);
     record_t r;uint32_t commit[3],crc;
@@ -57,13 +75,13 @@ static bool read_record(unsigned slot,values_t *v,uint32_t *seq,uint8_t *preset)
         v->calibration=(calibration_t)MEAS_CALIBRATION_DEFAULT;v->display=old.display;
     }else if(r.magic==MAGIC_V4&&r.version==4&&r.length==sizeof(r)){
         crc=crc32(&r,sizeof(r)-4u);
-        if(crc!=r.crc||!calibration_valid(&r.value.calibration))return false;
+        if(crc!=r.crc||!decode_calibration(&r.value.calibration))return false;
         *v=r.value;
     }else if(r.magic==MAGIC_V5&&r.version==5&&r.length==sizeof(record5_t)){
         record5_t r5;
         if(!storage_read(slot,0,&r5,sizeof(r5)))return false;
         crc=crc32(&r5,sizeof(r5)-4u);
-        if(crc!=r5.crc||!calibration_valid(&r5.value.calibration))return false;
+        if(crc!=r5.crc||!decode_calibration(&r5.value.calibration))return false;
         *v=r5.value;memcpy(preset,r5.preset,SETTINGS_PRESET_BYTES);
     }else return false;
         /* A different skin subset must not discard a valid calibration. */
@@ -115,10 +133,12 @@ void settings_store_poll(uint32_t now,bool safe){
     /* Retain v4 while no preset exists; v5 preserves the same calibration. */
     if(preset_pending[0]){
         record5_t r={MAGIC_V5,sequence+1u,5,sizeof(r),pending,{0},0};
-        memcpy(r.preset,preset_pending,SETTINGS_PRESET_BYTES);r.crc=crc32(&r,sizeof(r)-4u);
+        memcpy(r.preset,preset_pending,SETTINGS_PRESET_BYTES);r.value.calibration.points_valid|=CURRENT_TAG;
+        r.crc=crc32(&r,sizeof(r)-4u);
         memcpy(page,&r,sizeof(r));magic=r.magic;crc=r.crc;length=sizeof(r);
     }else{
-        record_t r={MAGIC_V4,sequence+1u,4,sizeof(r),pending,0};r.crc=crc32(&r,sizeof(r)-4u);
+        record_t r={MAGIC_V4,sequence+1u,4,sizeof(r),pending,0};r.value.calibration.points_valid|=CURRENT_TAG;
+        r.crc=crc32(&r,sizeof(r)-4u);
         memcpy(page,&r,sizeof(r));magic=r.magic;crc=r.crc;length=sizeof(r);
     }
     uint8_t next=active^1u;uint8_t verify[STORAGE_PAGE_BYTES];

@@ -106,6 +106,8 @@ bool power_charge_gate(bool on){output=on;return true;}
 void power_charge_end(void){owned=output=false;}
 static void tap(unsigned e){half_second();physical_event=board_input_orient(e,view().rotation);app_poll();half_second();}
 static void title(void){app_view_t v=view();ui_content_t c;ui_content_build(&v,&c);printf("%s - %s\n",c.title,c.hint);}
+
+#define RATIO (BOARD_CURRENT_INPUT_OHM==4700u ? 1.047 : 1.051)
 int main(void){
  pd.source_pdo_count=2;pd.revision=2;measured.vbat_mv=11101;measured.vbus_mv=5000;
  app_init();assert(view().menu_index==7);
@@ -116,7 +118,7 @@ int main(void){
  for(int i=0;i<4;i++){
   assert(view().calibration_request==5000*(i+1));tap(2);tap(2);
   captured[1]=(uint32_t)((5000*(i+1)*1000.0-211259+3300*.054354*1000)*256/8613.119);
-  captured[0]=captured[1]*1.0045;captured[2]=1635*256;captured[3]=(uint32_t)(1200.0*4095*256/3300);
+  captured[0]=captured[1]*1.0045;captured[2]=MEAS_ZERO_DEFAULT+45*256;captured[3]=(uint32_t)(1200.0*4095*256/3300);
   if(i==3){
    captured[0]+=10000;capture_done=1;app_poll();assert(!saves&&!ratio&&view().calibration_result==3);
    tap(2);captured[0]-=10000;
@@ -127,7 +129,7 @@ int main(void){
  tap(3);tap(2);title();tap(2);
  for(unsigned i=0;i<3;i++){
   unsigned ma=i*1200;measured.current_ma=ma;tap(2);tap(2);assert(capture_pending);
-  captured[2]=(uint32_t)((MEAS_ZERO_DEFAULT/256.0+(ma/1000.0+.386208366907)/.801151914882*4095*.08/(3.3*1.051))*256);
+  captured[2]=(uint32_t)((MEAS_ZERO_DEFAULT/256.0+(ma/1000.0+.386208366907)/.801151914882*4095*.08/(3.3*RATIO))*256);
   capture_done=1;app_poll();
  }
  assert(!output&&cal.points_valid==3&&saves==2);

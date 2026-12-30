@@ -2,6 +2,8 @@
 #include "measurement.h"
 #include <assert.h>
 #include <stdio.h>
+#define RATIO (BOARD_CURRENT_INPUT_OHM==4700u ? 1.047 : 1.051)
+
 static unsigned count(unsigned mv,unsigned vdd){return (unsigned)((uint64_t)mv*4095u*256u/vdd);}
 static int close_to(unsigned actual,unsigned expected,unsigned tolerance){return actual+tolerance>=expected&&actual<=expected+tolerance;}
 int main(int argc,char **argv){
@@ -9,12 +11,13 @@ int main(int argc,char **argv){
     if(argc>1){uint32_t q[4];calibration_t c=MEAS_CALIBRATION_DEFAULT;measurement_t o={0};
         while(scanf("%u %u %u %u",q,q+1,q+2,q+3)==4){measurement_convert(q,&c,&o);if(argc>2)printf("%u ",o.vbus_mv);printf("%u %u %u %u\n",o.vbat_mv,o.current_ma,o.output_mv,o.vdd_mv);}return 0;}
     calibration_t c={10000,10000,MEAS_ZERO_DEFAULT};measurement_t o={0};
+    assert(MEAS_ZERO_DEFAULT==(unsigned)(4095.0*8*256*BOARD_CURRENT_INPUT_OHM/(100000+BOARD_CURRENT_INPUT_OHM)+.5));
     /* Independent double-precision report equations over raw Q8 inputs. */
     for(unsigned vdd=2800;vdd<=5500;vdd+=100)for(unsigned adc=580;adc<=2400;adc+=65){
         uint32_t q[4]={1400u*256u,adc*256+123,1800*256+71,count(1200,vdd)};
         measurement_convert(q,&c,&o);
         double v=0.008613118791*(q[1]/256.0)-0.054353911051*(o.vdd_mv/1000.0)+0.211259498790;
-        double theory=(q[2]/256.0-c.zero_q8/256.0)/4095*(o.vdd_mv/1000.0)*1.051/(8*.010);
+        double theory=(q[2]/256.0-c.zero_q8/256.0)/4095*(o.vdd_mv/1000.0)*RATIO/(8*.010);
         double i=.8011519148824402*theory-.38620836690671334;
         assert(o.voltage_valid&&o.current_valid&&close_to(o.vdd_mv,vdd,1));
         double bus=.008613118791*(q[0]/256.0*1043903.0/1048576)-.054353911051*(o.vdd_mv/1000.0)+.211259498790;
@@ -33,7 +36,7 @@ int main(int argc,char **argv){
         /* Zero retains the factory intercept: capture, then add a known 1A. */
         q[2]=1650*256;c.zero_q8=measurement_zero_bias(q[2],vdd);
         measurement_convert(q,&c,&o);assert(o.current_ma<=1);
-        q[2]+=(uint32_t)(4095.0*256*8*.010/(vdd/1000.0*1.051*.8011519148824402));
+        q[2]+=(uint32_t)(4095.0*256*8*.010/(vdd/1000.0*RATIO*.8011519148824402));
         measurement_convert(q,&c,&o);assert(close_to(o.current_ma,1000,2));
         c=(calibration_t){10000,10000,MEAS_ZERO_DEFAULT};
     }

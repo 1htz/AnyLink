@@ -42,11 +42,15 @@ def test():
 
     for suite in SUITES:
         run(*suite)
+    legacy = {"measurement", "settings_store", "charge_trial_app", "charge_sampling"}
+    for name, modules, flags in SUITES:
+        if name in legacy:
+            run(name, modules, flags + ["-DBOARD_CURRENT_INPUT_OHM=5100u"])
     for mask in (0xC60, 0x420):
         generate(out / "ui_glyphs.h", tool("gcc"), mask)
         run("ui_raster", "ui_scene ui_content ui_theme feature_registry ui_skin_volcano",
             [f"-I{out}", "-DUI_RASTER_TEST", "-DEL_CHARGE_GUARD_TEST=1", f"-DFEATURE_MASK={mask}"])
-    print(f"All {len(SUITES) + 2} checks passed.")
+    print(f"All {len(SUITES) + len(legacy) + 2} checks passed.")
 
 
 if __name__ == "__main__":

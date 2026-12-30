@@ -34,10 +34,12 @@ def tool(name):
     return path
 
 
-def build(profile, index):
+def build(profile, index, r2=4700):
+    if r2 not in (4700, 5100):
+        raise ValueError("Unsupported R2")
     gcc = tool("gcc")
     mask, menu = PROFILES[profile]
-    out = Path("build") / f"{profile}-{index}"
+    out = Path("build") / (f"{profile}-{index}" + ("-5100" if r2 == 5100 else ""))
     out.mkdir(exist_ok=True, parents=True)
     # A failed rebuild must not leave a previous image looking current.
     for artifact in ("manifest.json", "power.bin", "power.hex", "power.elf", "power.map"):
@@ -47,7 +49,7 @@ def build(profile, index):
         "-march=rv32imac", "-mabi=ilp32", "-mcmodel=medany", "-msmall-data-limit=8",
         "-ffunction-sections", "-fdata-sections", "-fno-common", "-fstack-usage",
         "-Os", "-g3", "--specs=nano.specs", "-DCH32X035", "-DSDI_PRINT=0",
-        f"-DEL_USB_DEVICE_INDEX={index}", f"-DFEATURE_MASK={mask}u", f"-DEL_MENU_ORDER={menu}",
+        f"-DBOARD_CURRENT_INPUT_OHM={r2}u", f"-DEL_USB_DEVICE_INDEX={index}", f"-DFEATURE_MASK={mask}u", f"-DEL_MENU_ORDER={menu}",
         "-DEL_HID_APPLICATION=1", "-flto", "-msave-restore", "-fno-inline-functions-called-once",
         "-DDEMO_UI=1", f"-I{out}", "-Isrc", "-Ivendor/wch/Core", "-Ivendor/wch/Peripheral/inc"
     ]
@@ -81,7 +83,7 @@ def build(profile, index):
     data = elf.with_suffix(".bin").read_bytes()
     if not 0 < len(data) <= 55552:
         raise ValueError("Application exceeds the HID partition")
-    manifest = dict(notice=NOTICE, profile=profile, feature_mask=hex(mask), usb_serial=f"ELPIOC000{index}",
+    manifest = dict(notice=NOTICE, profile=profile, r2_ohm=r2, r3_ohm=100000, feature_mask=hex(mask), usb_serial=f"ELPIOC000{index}",
                     app_start="0x1a00", bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf8")
     print(out, len(data), "bytes", manifest["sha256"])
@@ -93,5 +95,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, epilog=NOTICE)
     parser.add_argument("--profile", choices=PROFILES, default="power")
     parser.add_argument("--device-index", type=int, choices=(1, 2), default=1)
+    parser.add_argument("--r2-ohm", type=int, choices=(4700, 5100), default=4700)
     args = parser.parse_args()
-    build(args.profile, args.device_index)
+    build(args.profile, args.device_index, args.r2_ohm)

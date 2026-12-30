@@ -103,6 +103,19 @@ int main(void){
     for(unsigned i=0;i<3;i++){cal.current_input[i]=200000+1200000*i;cal.current_reference[i]=200+1200*i;}
     settings_store_request_calibration(&cal,0);settings_store_poll(1500,true);settings_store_init();
     assert(!memcmp(settings_store_calibration(),&cal,sizeof(cal)));
+    /* Swap R2 on a valid CRC record. Voltage and display survive, but no
+     * old current point may authorize the new assembly. */
+    memcpy(backup,flash,sizeof flash);
+    for(unsigned slot=0;slot<2;slot++){
+        flash[slot*512+83]^=0x47;
+        seal(slot,92);
+    }
+    settings_store_init();
+    const calibration_t *migrated=settings_store_calibration();
+    assert(migrated->points_valid==1&&migrated->zero_q8==MEAS_ZERO_DEFAULT);
+    assert(migrated->current_gain==10000&&!migrated->current_input[1]);
+    assert(migrated->voltage_gain==cal.voltage_gain&&migrated->voltage_input[2]==15000000);
+    memcpy(flash,backup,sizeof flash);settings_store_init();
     /* Disabled skin IDs must retain valid display and calibration records. */
     for(unsigned disabled=UI_DOSSOLES;disabled<=UI_IDEAL_CITY;disabled++){
         assert(!ui_theme_available(disabled));
@@ -121,6 +134,21 @@ int main(void){
     }
     calibration_t invalid=cal;invalid.current_reference[1]=1200; /* gap exactly 1A */
     settings_store_request_calibration(&invalid,0);assert(!memcmp(settings_store_calibration(),&cal,sizeof(cal)));
+    /* Format 5 has its own CRC and a preset after the display settings. */
+    uint8_t preset[SETTINGS_PRESET_BYTES]={1,2,3};
+    assert(settings_store_request_preset(preset,0));settings_store_poll(1500,true);
+    settings_store_init();
+    assert(!memcmp(settings_store_calibration(),&cal,sizeof cal));
+    for(unsigned slot=0;slot<2;slot++){
+        uint8_t *p=flash+slot*512;
+        if(p[8]!=5)continue;
+        assert(p[83]==(BOARD_CURRENT_INPUT_OHM==4700u ? 0x47 : 0));
+        p[83]^=0x47;seal(slot,248);
+    }
+    settings_store_init();
+    assert(!memcmp(settings_store_preset(),preset,sizeof preset));
+    assert(settings_store_calibration()->points_valid==1);
+    assert(settings_store_calibration()->current_gain==MEAS_GAIN_ONE);
     puts("PASS: migration, coalescing, safe gate, 1027 power-cut points, CRC/version fallback, calibration retention and rollover");
     return 0;
 }
