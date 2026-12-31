@@ -39,7 +39,7 @@
 
 ## ANILINK V2 引导与应用
 
-**[HID.3 引导源码与编译说明](firmware/hid3/)** · [F103 首烧](https://hertzbench.cn/anilink/boot/f103/) · [在线升级应用](https://hertzbench.cn/every-linker/#custom)
+**[HID.3 引导源码与编译说明](firmware/hid3/)** · [F103 首烧归档](firmware/f103/) · [在线升级应用](https://hertzbench.cn/every-linker/#custom)
 
 1. 已有 HID.3 的 ANILINK V2 可直接连接桌面版 Chrome 或 Edge，进入「固件与主题」选择应用并在线升级。一次只连接一块设备。
 2. 采用 CH32X035G8U6 的复刻板可用 STM32F103 首次写入或重写 HID.3 引导。先备份需要保留的内容，断开电池、负载和外设，按首烧页说明接线。**网页下载的 HEX 只刷入 STM32F103 下载器。** 写入引导并校验后，断电拆线，单独连接 ANILINK 安装应用。

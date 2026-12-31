@@ -1,6 +1,6 @@
 # ANILINK V2 · HID.3 引导程序
 
-适用于 CH32X035G8U6。这里公开的是运行在 ANILINK 上的 R7 引导源码。若只想安装官方应用，请使用 [STM32F103 首烧页](https://hertzbench.cn/anilink/boot/f103/)和 [HertzBench 在线升级](https://hertzbench.cn/every-linker/#custom)。已有 HID.3 的设备可以直接升级应用。
+适用于 CH32X035G8U6。这里公开的是运行在 ANILINK 上的 R7 引导源码。若只想安装官方应用，请使用 [STM32F103 首烧工具归档](../f103/)和 [HertzBench 在线升级](https://hertzbench.cn/every-linker/#custom)。已有 HID.3 的设备可以直接升级应用。
 
 **F103 首烧页的 HEX 用于 STM32F103 下载器。此目录编译出的 boot.hex 只能用于 CH32X035 目标板。** 两者不能互刷。官方升级页不接受用户上传文件。这里不发布预编译 HID.3 镜像、官方应用包或服务端密钥。
 

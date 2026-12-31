@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>用 STM32F103 首烧 ANILINK · HertzBench</title>
+<link rel="stylesheet" href="first.css">
+<script defer src="first.js?v=r7rewrite1"></script>
+</head>
+<body>
+<header>ANILINK V2 · 历史工具</header>
+<main>
+<div class="eyebrow">ANILINK V2 <i></i> HID.3</div>
+<h1>用 STM32F103 首烧 ANILINK</h1>
+<p class="intro">把手边的 F103 开发板变成 USB 下载器，给 CH32X035G8U6 首次写入或重写引导程序。</p>
+<div class="columns">
+<section>
+<h2><small>01</small>准备开发板</h2>
+<p>以下型号共用 HID.3 专用 HEX。曾刷过其他版本也请先更新。请先用下载器将 HEX 刷入 F103 开发板，复位后通过板载 USB 数据口连接电脑。请勿把 HEX 刷入 ANILINK。</p>
+<div class="chips">C4T6　 C6T6　 C8T6　 CBT6</div>
+<a class="button" href="ANILINK-F103-HID3.hex?v=r7rewrite1" download>下载 F103 固件 <b>HEX ↓</b></a>
+<details><summary>开发板要求与文件校验</summary>
+<p>原厂 STM32F103，8 MHz 外部晶振，PA11 接 D−、PA12 接 D+，D+ 经 1.5 kΩ 上拉至 3.3 V。只有 USB 转串口的接口无法使用。HEX 起始地址为 0x08000000。</p>
+<p>这是网页版专用的双线 SDI 下载器，使用测试 USB 标识，未适配 WCH-LinkUtility。<a href="NOTICE.txt">查看第三方声明</a></p>
+<code>SHA-256<br>5bc99c856f085b62c89c0f19e1f7d334b6e7ff898cbb052923086b3fa71bf183</code></details>
+<h2><small>02</small>断电接三根线</h2>
+<div class="wires" aria-label="双线 SDI 接线">
+<div><strong>F103</strong><strong>ANILINK V2</strong></div>
+<div><b>PB6</b><i></i><b>PC18 · SWDIO</b></div>
+<div><b>PB7</b><i></i><b>PC19 · SWCLK</b></div>
+<div><b>GND</b><i></i><b>GND</b></div>
+</div>
+<p>两板分别供电，调试信号用 3.3 V。不要互接 VCC、5V 或 3V3。断开电池、负载和其他外设。</p>
+</section>
+<section class="panel">
+<div class="tag">实验版 · ANILINK 专用首烧器</div>
+<h2><small>03</small>写入 ANILINK 引导</h2>
+<p>使用电脑端 Chrome 或 Edge，选择 <strong>ANILINK F103 FirstFlash</strong>。识别时会短暂停核。</p>
+<p>选择按仓库说明编译的 <b>boot.bin</b>，限旧版分区。若目标已使用从地址 0 启动的完整应用，请停止。</p><input type="file" id="boot" accept=".bin"><div class="status">
+<div><span id="dot"></span><strong id="device">未连接开发板</strong></div>
+<p id="message" role="status" aria-live="polite">接线并上电后，连接 F103 下载器。</p>
+<progress max="57" value="0" aria-label="首烧进度"></progress>
+</div>
+<label><input id="ready" type="checkbox">已核对接线、目标板型号和供电，同意覆盖引导区原有内容。</label>
+<button id="connect">连接并识别</button>
+<button id="flash" disabled>写入引导并校验</button>
+<button id="stop" hidden>停止并释放目标</button>
+<p class="fine">核对所选 HID.3 引导（6,300 字节）。支持非空片。仅更新前 6,656 字节内有差异的页，保留应用区和参数区。请先备份原程序。烧录期间请保持页面在前台。</p>
+<p>校验成功后，断电拆线。该工具只写入旧版引导，应用需另行准备。</p>
+</section></div></main></body></html>
