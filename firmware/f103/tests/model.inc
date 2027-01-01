@@ -32,10 +32,10 @@ static void mw(uint32_t a,uint32_t v){
  if(a==0x40022010&&v==0x8080){control=0x8080;return;}
  if(a==0x40022010||a==0x40022014||a==0x4002200c)assert(!(control&0x8080));
  if(a==0x40022010){control=v;
-  if(v==0x20040){assert(address>=0x08000000 && address<0x08001a00);assert(address%wch_row_bytes()==0);for(unsigned i=0;i<wch_row_bytes()/4;i++)flash[(address-0x08000000)/4+i]=0xffffffff;++erases;}
+  if(v==0x20040){assert(address>=0x08000000 && address<0x08001600);assert(address%wch_row_bytes()==0);for(unsigned i=0;i<wch_row_bytes()/4;i++)flash[(address-0x08000000)/4+i]=0xffffffff;++erases;}
   if(v==0x50000){++loads;latch_busy=busy_once;busy_once=false;}
   if(v==0x90000)memset(latches,255,sizeof(latches));
-  if(v==0x10040){assert(address>=0x08000000 && address<0x08001a00);for(unsigned i=0;i<wch_row_bytes()/4;i++)flash[(address-0x08000000)/4+i]&=latches[i];if(corrupt)flash[(address-0x08000000)/4]^=1;++programs;}return;
+  if(v==0x10040){assert(address>=0x08000000 && address<0x08001600);for(unsigned i=0;i<wch_row_bytes()/4;i++)flash[(address-0x08000000)/4+i]&=latches[i];if(corrupt)flash[(address-0x08000000)/4]^=1;++programs;}return;
  }
  if(a==0x40022014){address=v;return;}if(a>=0x40022000&&a<=0x40022024)return;
  assert(a>=0x08000000&&a<0x08010000);latches[(a%wch_row_bytes())/4]=v;

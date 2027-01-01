@@ -11,7 +11,7 @@ int main(void){
   while(fread(in,1,64,stdin)==64){
     handle(in,out);
     if(in[4]==FINISH){
-      assert(programs==26&&running&&erases==26&&!active);
+      assert(programs==22&&running&&erases==22&&!active);
       FILE *f=fopen("build/web-target.bin","wb");
       fwrite(flash,1,63488,f);fclose(f);
     }

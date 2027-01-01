@@ -94,7 +94,7 @@ connect.onclick=()=>operation(async()=>{
   dev.addEventListener('inputreport',onReport);
   $('#device').textContent='F103 已连接';status('正在识别目标芯片…');controls();
   const info=await request(1);checkStop();
-  if(info.getUint8(16)!==3)throw Error('请先将本页的新版 HEX 刷入 F103，再重新连接。');
+  if(info.getUint8(16)!==5)throw Error('请先将本页的新版 HEX 刷入 F103，再重新连接。');
   await identify(2);checkStop();
   verified=true;
   $('#device').textContent='CH32X035G8U6 · 0x03560671';
@@ -102,13 +102,13 @@ connect.onclick=()=>operation(async()=>{
 });
 async function loadBoot(){
   const file=$('#boot').files[0];
-  if(!file || file.size!==6300)throw Error('请先选择 6,300 字节的 boot.bin');
+  if(!file || file.size!==5616)throw Error('请先选择 5,616 字节的 boot.bin');
   const bin=new Uint8Array(await file.arrayBuffer());
   try{
     const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bin));
-    if(bin.length!==6300||Array.from(hash,b=>b.toString(16).padStart(2,'0')).join('')!==
-      '494165cfac0c896b95db31c6d04aa669551fd85b259e376407b735b87cb49ad8')throw Error('引导文件校验失败，未写入');
-    const pages=new Uint8Array(6656).fill(255);pages.set(bin);return pages;
+    if(bin.length!==5616||Array.from(hash,b=>b.toString(16).padStart(2,'0')).join('')!==
+      'ac89fdce1b74b44150e637e46ab690ac2daae228499422255aedbb9fcecefb5e')throw Error('引导文件校验失败，未写入');
+    const pages=new Uint8Array(5632).fill(255);pages.set(bin);return pages;
   }finally{bin.fill(0);}
 }
 flash.onclick=()=>operation(async()=>{
@@ -124,8 +124,8 @@ flash.onclick=()=>operation(async()=>{
       status('检查用户区 · '+(i/4)+' / 62 KB');
       await request(7,i);bar.value++;
     }
-    for(let i=25;i>=0;i--){
-      status('写入并回读校验 · '+(26-i)+' / 26 页');
+    for(let i=21;i>=0;i--){
+      status('写入并回读校验 · '+(22-i)+' / 22 页');
       for(let j=0;j<5;j++){
         checkStop();
         const start=i*256+j*56;
@@ -136,7 +136,7 @@ flash.onclick=()=>operation(async()=>{
     await request(5);
   }finally{pages.fill(0);}
   await close();
-  $('#device').textContent='26 页校验通过';
+  $('#device').textContent='22 页校验通过';
   status('引导已就绪。两板断电并拆线，再单独连接 ANILINK 安装应用。','ok');
   ready.checked=false;
 });

@@ -54,21 +54,21 @@ const server=http.createServer((req,res)=>{
     assert(await p.isDisabled('#flash'));
     await p.check('#ready');await p.click('#connect');
     await p.waitForSelector('#flash:enabled');
-    const bin=fs.readFileSync('../hid3/build/boot.bin'),bad=Buffer.from(bin);
+    const bin=fs.readFileSync('../hid5/build/boot.bin'),bad=Buffer.from(bin);
     bad[0]^=1;
     await p.setInputFiles('#boot',{name:'bad.bin',mimeType:'application/octet-stream',buffer:bad});
     await p.click('#flash');await p.getByText('引导文件校验失败，未写入').waitFor();
     assert.equal(count,3);
-    await p.setInputFiles('#boot','../hid3/build/boot.bin');
+    await p.setInputFiles('#boot','../hid5/build/boot.bin');
     injected.push({op:2,code:2},{op:3,code:2},{op:3,code:2});
     await p.click('#connect');await p.click('#flash');
-    await p.waitForSelector('#flash:disabled');await p.waitForSelector('#ready:enabled',{timeout:15000});console.log(count,await p.locator('.status').innerText());assert.equal(await p.locator('#device').innerText(),'26 页校验通过');
+    await p.waitForSelector('#flash:disabled');await p.waitForSelector('#ready:enabled',{timeout:15000});console.log(count,await p.locator('.status').innerText());assert.equal(await p.locator('#device').innerText(),'22 页校验通过');
     const target=fs.readFileSync('build/web-target.bin');
-    assert.deepEqual(target.subarray(0,6656),fs.readFileSync('build/pages.bin'));
-    assert(target.subarray(6656).every(v=>v===0x5a));
-    assert.equal(count,171);
+    assert.deepEqual(target.subarray(0,5632),fs.readFileSync('build/pages.bin'));
+    assert(target.subarray(5632).every(v=>v===0x5a));
+    assert.equal(count,151);
     assert.equal(injected.length,0);
-    assert.equal(operations.filter(x=>x===4).length,130);
+    assert.equal(operations.filter(x=>x===4).length,110);
     for(const [code,release,tries] of [[2,0,4],[2,1,1],[3,0,1],[4,0,1],[11,0,1]]){
       injected.push(...Array.from({length:tries},()=>({op:2,code,release})));
       operations.length=0;

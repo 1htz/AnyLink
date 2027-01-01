@@ -4,7 +4,7 @@ SDI: ANILINK programmer_port.c and wch_programmer.c, adapted for STM32F103.
 Flash sequence references minichlink, https://github.com/cnlohr/ch32fun
 CMSIS-Core 6.1.0, Copyright Arm Limited. CMSIS Device F1 4.3.5, Copyright STMicroelectronics. Apache 2.0.
 USB CAFE:4004 is a shared TinyUSB example identity for experimental use, not an allocated product ID.
-The separate ANILINK HID.3 boot image is for WCH CH32X035G8U6 only.
+The separate ANILINK HID.5 boot image is for WCH CH32X035G8U6 only.
 
 The MIT License (MIT)
 

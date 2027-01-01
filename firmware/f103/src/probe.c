@@ -1,4 +1,4 @@
-/* Fixed HID.3 job. No host-supplied addresses, chip erase or option commands. */
+/* Fixed HID.5 job. No host-supplied addresses, chip erase or option commands. */
 #include "probe.h"
 #include "dmi.inc"
 #include "image.h"
@@ -58,7 +58,7 @@ static int connect_target(void){
 }
 static int program(unsigned page){
     uint32_t base=BASE+256*page,id;
-    if(page>=26||crc(buf)!=page_crc[page])return IMAGE;
+    if(page>=22||crc(buf)!=page_crc[page])return IMAGE;
     if(!memory(0x1ffff704,&id,false)||id!=ID||!read_page(page))return LINK;
     if(!memcmp(buf,readback,256))return OK;
     bool erase=!blank();
@@ -96,9 +96,9 @@ static int dispatch(const uint8_t *p){
         if(!claimed||scanned>=248||p[6]!=scanned)return PROTOCOL;
         for(unsigned i=0;i<8;i++,scanned++){
             if(!read_page(scanned))return LINK;
-            if(!rewrite_boot && !blank() && (scanned>=26||crc(readback)!=page_crc[scanned]))return OCCUPIED;
+            if(!rewrite_boot && !blank() && (scanned>=22||crc(readback)!=page_crc[scanned]))return OCCUPIED;
         }
-        if(scanned==248)remaining=26;
+        if(scanned==248)remaining=22;
         return OK;
     case DATA:
         if(!remaining||p[6]!=remaining-1||p[7]!=received/56)return PROTOCOL;
@@ -121,7 +121,7 @@ void handle(const uint8_t *p,uint8_t *out){
     int err=dispatch(p);
     out[8]=err;
     out[9]=scanned;
-    if(!err&&p[4]==INFO)out[16]=3;
+    if(!err&&p[4]==INFO)out[16]=5;
     memcpy(out+12,&chip_id,4);
     if(err && (!release()||err==RELEASE))out[10]=1;
 }

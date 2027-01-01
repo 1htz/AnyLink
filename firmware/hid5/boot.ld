@@ -10,7 +10,7 @@ PROVIDE( _stack_size = __stack_size );
 
 MEMORY
 {
-    FLASH (rx) : ORIGIN = 0x00000000, LENGTH = 6656
+    FLASH (rx) : ORIGIN = 0x00000000, LENGTH = 5632
     RAM (xrw) : ORIGIN = 0x20000004, LENGTH = 16380
 }
 

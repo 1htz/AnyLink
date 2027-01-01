@@ -1,4 +1,4 @@
-"""Build the ANILINK V2 HID.3 loader. No USB access or device writes."""
+"""Build the ANILINK V2 HID.5 loader. No USB access or device writes."""
 import argparse
 import hashlib
 import os
@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent
 POWER = ROOT.parent / "power"
 WCH = POWER / "vendor/wch"
 OUT = ROOT / "build"
-REFERENCE = "494165cfac0c896b95db31c6d04aa669551fd85b259e376407b735b87cb49ad8"
+REFERENCE = "ac89fdce1b74b44150e637e46ab690ac2daae228499422255aedbb9fcecefb5e"
 
 
 def tool(name):
@@ -52,28 +52,28 @@ def build():
         f"-I{ROOT}", f"-I{src}", f"-I{WCH / 'Peripheral/inc'}", f"-I{WCH / 'Core'}",
     ]
     sources = [ROOT / "boot.c", ROOT / "hash.c", src / "usb.c", src / "usb_desc.c",
-               src / "system_ch32x035.c", startup()]
-    sources.extend(WCH / "Peripheral/src" / f"ch32x035_{name}.c" for name in ("gpio", "rcc", "flash"))
+               ROOT / "clock.c", startup()]
+    sources.extend(WCH / "Peripheral/src" / f"ch32x035_{name}.c" for name in ("flash",))
     elf = OUT / "boot.elf"
     subprocess.run([gcc, *flags, *sources, "-Wl,--gc-sections", "-Wl,-Map=build/boot.map",
                     "-Tboot.ld", "-o", elf], cwd=ROOT, check=True)
     for fmt, ext in (("binary", "bin"), ("ihex", "hex")):
         subprocess.run([objcopy, "-O", fmt, elf, OUT / ("boot." + ext)], check=True)
     data = (OUT / "boot.bin").read_bytes()
-    if not 0 < len(data) <= 0x1A00 or "ELPIOC0001".encode("utf-16le") not in data:
+    if not 0 < len(data) <= 0x1600 or "ELPIOC0001".encode("utf-16le") not in data:
         raise ValueError("Invalid loader size or USB serial")
     digest = hashlib.sha256(data).hexdigest()
-    print("HID.3", len(data), "bytes", digest)
+    print("HID.5", len(data), "bytes", digest)
     return digest
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="require the original R7 HID.3 SHA-256")
+    parser.add_argument("--check", action="store_true", help="require the original R9 HID.5 SHA-256")
     args = parser.parse_args()
     if build() == REFERENCE:
-        print("Matches R7 reference")
+        print("Matches R9 reference")
     elif args.check:
-        raise SystemExit("Loader differs from R7 reference")
+        raise SystemExit("Loader differs from R9 reference")
     else:
-        print("Custom build, differs from R7 reference")
+        print("Custom build, differs from R9 reference")
